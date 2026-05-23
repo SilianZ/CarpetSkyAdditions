@@ -17,39 +17,39 @@ public class AllayVexTrigger extends SimpleCriterionTrigger<AllayVexTrigger.Cond
         return ID;
     }
 
-    public void trigger(ServerPlayer player, Vex vex, Allay allay) {
-        LootContext vexLootContext = EntityPredicate.createContext(player, vex);
-        LootContext allayLootContext = EntityPredicate.createContext(player, allay);
-        trigger(player, conditions -> conditions.matches(vexLootContext, allayLootContext));
+    public void trigger(ServerPlayer Silian_player, Vex vex, Allay allay) {
+        LootContext Silian_vexLootContext = EntityPredicate.createContext(Silian_player, vex);
+        LootContext Silian_allayLootContext = EntityPredicate.createContext(Silian_player, allay);
+        trigger(Silian_player, Silian_conditions -> Silian_conditions.matches(Silian_vexLootContext, Silian_allayLootContext));
     }
 
     @Override
-    public Conditions createInstance(JsonObject json, ContextAwarePredicate player, DeserializationContext context) {
-        ContextAwarePredicate vexPredicate = EntityPredicate.fromJson(json, "vex", context);
-        ContextAwarePredicate allayPredicate = EntityPredicate.fromJson(json, "allay", context);
-        return new Conditions(player, vexPredicate, allayPredicate);
+    public Conditions createInstance(JsonObject Silian_json, ContextAwarePredicate Silian_player, DeserializationContext Silian_context) {
+        ContextAwarePredicate Silian_vexPredicate = EntityPredicate.fromJson(Silian_json, "vex", Silian_context);
+        ContextAwarePredicate Silian_allayPredicate = EntityPredicate.fromJson(Silian_json, "allay", Silian_context);
+        return new Conditions(Silian_player, Silian_vexPredicate, Silian_allayPredicate);
     }
 
     public static class Conditions extends AbstractCriterionTriggerInstance {
         private final ContextAwarePredicate vex;
         private final ContextAwarePredicate allay;
 
-        public Conditions(ContextAwarePredicate player, ContextAwarePredicate vex, ContextAwarePredicate allay) {
-            super(ID, player);
+        public Conditions(ContextAwarePredicate Silian_player, ContextAwarePredicate vex, ContextAwarePredicate allay) {
+            super(ID, Silian_player);
             this.vex = vex;
             this.allay = allay;
         }
 
-        public boolean matches(LootContext vexContext, LootContext allayContext) {
-            return vex.matches(vexContext) && allay.matches(allayContext);
+        public boolean matches(LootContext Silian_vexContext, LootContext Silian_allayContext) {
+            return vex.matches(Silian_vexContext) && allay.matches(Silian_allayContext);
         }
 
         @Override
-        public JsonObject serializeToJson(SerializationContext context) {
-            JsonObject jsonObject = super.serializeToJson(context);
-            jsonObject.add("vex", vex.toJson(context));
-            jsonObject.add("allay", allay.toJson(context));
-            return jsonObject;
+        public JsonObject serializeToJson(SerializationContext Silian_context) {
+            JsonObject Silian_jsonObject = super.serializeToJson(Silian_context);
+            Silian_jsonObject.add("vex", vex.toJson(Silian_context));
+            Silian_jsonObject.add("allay", allay.toJson(Silian_context));
+            return Silian_jsonObject;
         }
     }
 }

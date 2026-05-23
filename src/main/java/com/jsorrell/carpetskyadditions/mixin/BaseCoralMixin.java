@@ -18,17 +18,17 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin({BaseCoralPlantBlock.class, BaseCoralFanBlock.class})
 public abstract class BaseCoralMixin extends BaseCoralPlantTypeBlock {
-    public BaseCoralMixin(BlockBehaviour.Properties settings) {
-        super(settings);
+    public BaseCoralMixin(BlockBehaviour.Properties Silian_settings) {
+        super(Silian_settings);
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean notify) {
+    public void onPlace(BlockState Silian_state, Level Silian_level, BlockPos Silian_pos, BlockState Silian_oldState, boolean Silian_notify) {
         if (SkyAdditionsSettings.coralErosion) {
-            level.scheduleTick(pos, this, DeadCoralToSandHelper.getSandDropDelay(level.getRandom()));
+            Silian_level.scheduleTick(Silian_pos, this, DeadCoralToSandHelper.getSandDropDelay(Silian_level.getRandom()));
         }
-        super.onPlace(state, level, pos, oldState, notify);
+        super.onPlace(Silian_state, Silian_level, Silian_pos, Silian_oldState, Silian_notify);
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -38,24 +38,24 @@ public abstract class BaseCoralMixin extends BaseCoralPlantTypeBlock {
 
     @Override
     public BlockState updateShape(
-            BlockState state,
-            Direction direction,
-            BlockState neighborState,
-            LevelAccessor level,
-            BlockPos pos,
-            BlockPos neighborPos) {
+            BlockState Silian_state,
+            Direction Silian_direction,
+            BlockState Silian_neighborState,
+            LevelAccessor Silian_level,
+            BlockPos Silian_pos,
+            BlockPos Silian_neighborPos) {
         if (SkyAdditionsSettings.coralErosion && !isCoralFan()) {
-            level.scheduleTick(pos, this, DeadCoralToSandHelper.getSandDropDelay(level.getRandom()));
+            Silian_level.scheduleTick(Silian_pos, this, DeadCoralToSandHelper.getSandDropDelay(Silian_level.getRandom()));
         }
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return super.updateShape(Silian_state, Silian_direction, Silian_neighborState, Silian_level, Silian_pos, Silian_neighborPos);
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState Silian_state, ServerLevel Silian_level, BlockPos Silian_pos, RandomSource Silian_random) {
         if (SkyAdditionsSettings.coralErosion) {
-            if (DeadCoralToSandHelper.tryDropSand(state, level, pos, random)) {
-                level.scheduleTick(pos, this, DeadCoralToSandHelper.getSandDropDelay(random));
+            if (DeadCoralToSandHelper.tryDropSand(Silian_state, Silian_level, Silian_pos, Silian_random)) {
+                Silian_level.scheduleTick(Silian_pos, this, DeadCoralToSandHelper.getSandDropDelay(Silian_random));
             }
         }
     }

@@ -15,18 +15,18 @@ public class GenerateGeodeTrigger extends SimpleCriterionTrigger<GenerateGeodeTr
         return ID;
     }
 
-    public void trigger(ServerPlayer player) {
-        trigger(player, conditions -> true);
+    public void trigger(ServerPlayer Silian_player) {
+        trigger(Silian_player, Silian_conditions -> true);
     }
 
     @Override
-    public Conditions createInstance(JsonObject json, ContextAwarePredicate player, DeserializationContext context) {
-        return new Conditions(player);
+    public Conditions createInstance(JsonObject Silian_json, ContextAwarePredicate Silian_player, DeserializationContext Silian_context) {
+        return new Conditions(Silian_player);
     }
 
     public static class Conditions extends AbstractCriterionTriggerInstance {
-        public Conditions(ContextAwarePredicate player) {
-            super(ID, player);
+        public Conditions(ContextAwarePredicate Silian_player) {
+            super(ID, Silian_player);
         }
     }
 }

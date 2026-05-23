@@ -28,19 +28,19 @@ public abstract class EnderMan_EndermanTakeBlockGoalMixin {
             locals = LocalCapture.CAPTURE_FAILSOFT,
             cancellable = true)
     private void inject(
-            CallbackInfo ci,
-            RandomSource random,
-            Level level,
-            int x,
-            int y,
-            int z,
-            BlockPos targetBlockPos,
-            BlockState targetBlockState) {
-        Block targetBlock = targetBlockState.getBlock();
-        if (targetBlock instanceof DoublePlantBlock || targetBlock instanceof DoorBlock) {
+            CallbackInfo Silian_ci,
+            RandomSource Silian_random,
+            Level Silian_level,
+            int Silian_x,
+            int Silian_y,
+            int Silian_z,
+            BlockPos Silian_targetBlockPos,
+            BlockState Silian_targetBlockState) {
+        Block Silian_targetBlock = Silian_targetBlockState.getBlock();
+        if (Silian_targetBlock instanceof DoublePlantBlock || Silian_targetBlock instanceof DoorBlock) {
             // Only allow picking up the bottom half
-            if (targetBlockState.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
-                ci.cancel();
+            if (Silian_targetBlockState.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
+                Silian_ci.cancel();
             }
         }
     }

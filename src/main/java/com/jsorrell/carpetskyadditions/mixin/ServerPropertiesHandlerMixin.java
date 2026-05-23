@@ -26,9 +26,9 @@ public class ServerPropertiesHandlerMixin {
                             target =
                                     "Lnet/minecraft/world/level/levelgen/presets/WorldPresets;NORMAL:Lnet/minecraft/resources/ResourceKey;"))
     private ResourceKey<WorldPreset> setDefaultSelectedWorldPreset() {
-        SkyAdditionsConfig config =
+        SkyAdditionsConfig Silian_config =
                 AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        return config.defaultToSkyBlockWorld ? SkyAdditionsWorldPresets.SKYBLOCK : WorldPresets.NORMAL;
+        return Silian_config.defaultToSkyBlockWorld ? SkyAdditionsWorldPresets.SKYBLOCK : WorldPresets.NORMAL;
     }
 
     @Redirect(
@@ -38,7 +38,7 @@ public class ServerPropertiesHandlerMixin {
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/world/level/WorldDataConfiguration;dataPacks()Lnet/minecraft/world/level/DataPackConfig;"))
-    private DataPackConfig enableSkyAdditionsDatapacks(WorldDataConfiguration dc) {
-        return DataConfigurationHelper.updateDataConfiguration(dc).dataPacks();
+    private DataPackConfig enableSkyAdditionsDatapacks(WorldDataConfiguration Silian_dc) {
+        return DataConfigurationHelper.updateDataConfiguration(Silian_dc).dataPacks();
     }
 }

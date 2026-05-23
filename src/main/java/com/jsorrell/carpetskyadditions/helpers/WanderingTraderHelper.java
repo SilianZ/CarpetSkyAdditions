@@ -13,14 +13,14 @@ import net.minecraft.world.item.Items;
 
 public class WanderingTraderHelper {
     public static Int2ObjectMap<VillagerTrades.ItemListing[]> getTrades() {
-        List<VillagerTrades.ItemListing> tier1Trades =
+        List<VillagerTrades.ItemListing> Silian_tier1Trades =
                 new ArrayList<>(Arrays.asList(VillagerTrades.WANDERING_TRADER_TRADES.get(1)));
-        List<VillagerTrades.ItemListing> tier2Trades =
+        List<VillagerTrades.ItemListing> Silian_tier2Trades =
                 new ArrayList<>(Arrays.asList(VillagerTrades.WANDERING_TRADER_TRADES.get(2)));
 
         if (SkyAdditionsSettings.tallFlowersFromWanderingTrader) {
             Collections.addAll(
-                    tier1Trades,
+                    Silian_tier1Trades,
                     new VillagerTrades.ItemsForEmeralds(Items.SUNFLOWER, 1, 1, 12, 1),
                     new VillagerTrades.ItemsForEmeralds(Items.LILAC, 1, 1, 12, 1),
                     new VillagerTrades.ItemsForEmeralds(Items.ROSE_BUSH, 1, 1, 12, 1),
@@ -28,14 +28,14 @@ public class WanderingTraderHelper {
         }
 
         if (SkyAdditionsSettings.lavaFromWanderingTrader) {
-            tier2Trades.add(
+            Silian_tier2Trades.add(
                     new VillagerTrades.ItemsAndEmeraldsToItems(Items.BUCKET, 1, 16, Items.LAVA_BUCKET, 1, 1, 1));
         }
 
         return new Int2ObjectOpenHashMap<>(ImmutableMap.of(
                 1,
-                tier1Trades.toArray(new VillagerTrades.ItemListing[0]),
+                Silian_tier1Trades.toArray(new VillagerTrades.ItemListing[0]),
                 2,
-                tier2Trades.toArray(new VillagerTrades.ItemListing[0])));
+                Silian_tier2Trades.toArray(new VillagerTrades.ItemListing[0])));
     }
 }

@@ -53,16 +53,16 @@ public class TheEndGatewayBlockEntityMixin {
                             shift = At.Shift.AFTER),
             locals = LocalCapture.CAPTURE_FAILSOFT)
     private static void forceExitPortalPos(
-            ServerLevel level,
-            BlockPos pos,
-            CallbackInfoReturnable<BlockPos> cir,
-            Vec3 teleportLocation,
-            LevelChunk portalChunk,
-            BlockPos blockPos,
-            BlockPos islandCenterPos) {
+            ServerLevel Silian_level,
+            BlockPos Silian_pos,
+            CallbackInfoReturnable<BlockPos> Silian_cir,
+            Vec3 Silian_teleportLocation,
+            LevelChunk Silian_portalChunk,
+            BlockPos Silian_blockPos,
+            BlockPos Silian_islandCenterPos) {
         if (SkyAdditionsSettings.gatewaysSpawnChorus) {
-            BlockPos portalPos = EndGatewayIslandFeature.findGatewayLocation(level, islandCenterPos);
-            cir.setReturnValue(portalPos);
+            BlockPos Silian_portalPos = EndGatewayIslandFeature.findGatewayLocation(Silian_level, Silian_islandCenterPos);
+            Silian_cir.setReturnValue(Silian_portalPos);
         }
     }
 }

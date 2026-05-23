@@ -19,21 +19,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Drowned.class)
 public class DrownedMixin extends Zombie {
-    public DrownedMixin(Level level) {
-        super(level);
+    public DrownedMixin(Level Silian_level) {
+        super(Silian_level);
     }
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void holdSnifferEgg(
-            ServerLevelAccessor level,
-            DifficultyInstance difficulty,
-            MobSpawnType reason,
-            SpawnGroupData spawnData,
-            CompoundTag dataTag,
-            CallbackInfoReturnable<SpawnGroupData> cir) {
+            ServerLevelAccessor Silian_level,
+            DifficultyInstance Silian_difficulty,
+            MobSpawnType Silian_reason,
+            SpawnGroupData Silian_spawnData,
+            CompoundTag Silian_dataTag,
+            CallbackInfoReturnable<SpawnGroupData> Silian_cir) {
         if (SkyAdditionsSettings.sniffersFromDrowneds
                 && getItemBySlot(EquipmentSlot.OFFHAND).isEmpty()
-                && level.getRandom().nextFloat() < 0.01F) {
+                && Silian_level.getRandom().nextFloat() < 0.01F) {
             setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SNIFFER_EGG));
             setDropChance(EquipmentSlot.OFFHAND, 0);
         }

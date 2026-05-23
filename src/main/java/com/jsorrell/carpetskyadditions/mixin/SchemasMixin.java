@@ -23,9 +23,9 @@ public abstract class SchemasMixin {
                                     "Lcom/mojang/datafixers/DataFixerBuilder;addFixer(Lcom/mojang/datafixers/DataFix;)V",
                             ordinal = 225,
                             remap = false))
-    private static void addSkyBlockGeneratorNameFix(DataFixerBuilder builder, CallbackInfo ci) {
-        Schema schema3079 = builder.addSchema(3079, 1, V3079::new);
-        builder.addFixer(new SkyBlockGeneratorNameFix(schema3079));
+    private static void addSkyBlockGeneratorNameFix(DataFixerBuilder Silian_builder, CallbackInfo Silian_ci) {
+        Schema Silian_schema3079 = Silian_builder.addSchema(3079, 1, V3079::new);
+        Silian_builder.addFixer(new SkyBlockGeneratorNameFix(Silian_schema3079));
     }
 
     @Inject(
@@ -37,8 +37,8 @@ public abstract class SchemasMixin {
                                     "Lcom/mojang/datafixers/DataFixerBuilder;addFixer(Lcom/mojang/datafixers/DataFix;)V",
                             ordinal = 241,
                             remap = false))
-    private static void addSkyBlockGeneratorNameFix2(DataFixerBuilder builder, CallbackInfo ci) {
-        Schema schema3106 = builder.addSchema(3106, V3106::new);
-        builder.addFixer(new SkyBlockGeneratorNameFix2(schema3106));
+    private static void addSkyBlockGeneratorNameFix2(DataFixerBuilder Silian_builder, CallbackInfo Silian_ci) {
+        Schema Silian_schema3106 = Silian_builder.addSchema(3106, V3106::new);
+        Silian_builder.addFixer(new SkyBlockGeneratorNameFix2(Silian_schema3106));
     }
 }

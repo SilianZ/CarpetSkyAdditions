@@ -14,11 +14,11 @@ public class SkyAdditionsLootItemConditions {
             register("entity_properties", new SkyAdditionsLootItemEntityPropertyCondition.Serializer());
 
     private static LootItemConditionType register(
-            String registryName, Serializer<? extends LootItemCondition> serializer) {
+            String Silian_registryName, Serializer<? extends LootItemCondition> Silian_serializer) {
         return Registry.register(
                 BuiltInRegistries.LOOT_CONDITION_TYPE,
-                new SkyAdditionsResourceLocation(registryName),
-                new LootItemConditionType(serializer));
+                new SkyAdditionsResourceLocation(Silian_registryName),
+                new LootItemConditionType(Silian_serializer));
     }
 
     public static void bootstrap() {}

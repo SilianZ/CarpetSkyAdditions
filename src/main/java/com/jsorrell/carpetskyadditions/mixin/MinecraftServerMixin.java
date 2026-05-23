@@ -42,26 +42,26 @@ public abstract class MinecraftServerMixin {
     protected WorldData worldData;
 
     @Shadow
-    public abstract Path getWorldPath(LevelResource worldSavePath);
+    public abstract Path getWorldPath(LevelResource Silian_worldSavePath);
 
     @Shadow
     @Final
     private LayeredRegistryAccess<RegistryLayer> registries;
 
     @Inject(method = "loadLevel", at = @At("HEAD"))
-    private void fixSettingsFile(CallbackInfo ci) {
-        Path worldSavePath = getWorldPath(LevelResource.ROOT);
+    private void fixSettingsFile(CallbackInfo Silian_ci) {
+        Path Silian_worldSavePath = getWorldPath(LevelResource.ROOT);
         // Fix existing settings
         try {
-            Fixers.fixSettings(worldSavePath);
-        } catch (IOException e) {
-            SkyAdditionsSettings.LOG.error("Failed to update config", e);
+            Fixers.fixSettings(Silian_worldSavePath);
+        } catch (IOException Silian_e) {
+            SkyAdditionsSettings.LOG.error("Failed to update config", Silian_e);
         }
 
         // Write defaults
-        SkyAdditionsConfig config =
+        SkyAdditionsConfig Silian_config =
                 AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        if (config.autoEnableDefaultSettings
+        if (Silian_config.autoEnableDefaultSettings
                 && registries
                                 .compositeAccess()
                                 .registryOrThrow(Registries.LEVEL_STEM)
@@ -70,9 +70,9 @@ public abstract class MinecraftServerMixin {
                         instanceof SkyBlockChunkGenerator
                 && !worldData.overworldData().isInitialized()) {
             try {
-                SkyBlockDefaults.writeDefaults(worldSavePath);
-            } catch (IOException e) {
-                SkyAdditionsSettings.LOG.error("Failed write default configs", e);
+                SkyBlockDefaults.writeDefaults(Silian_worldSavePath);
+            } catch (IOException Silian_e) {
+                SkyAdditionsSettings.LOG.error("Failed write default configs", Silian_e);
             }
         }
     }
@@ -89,30 +89,30 @@ public abstract class MinecraftServerMixin {
                             shift = At.Shift.AFTER),
             cancellable = true)
     private static void generateSpawnPlatform(
-            ServerLevel level,
-            ServerLevelData levelData,
-            boolean bonusChest,
-            boolean debugWorld,
-            CallbackInfo ci,
-            ServerChunkCache serverChunkManager,
-            ChunkPos spawnChunk,
-            int spawnHeight) {
-        ServerChunkCache chunkManager = level.getChunkSource();
-        ChunkGenerator chunkGenerator = chunkManager.getGenerator();
-        if (!(chunkGenerator instanceof SkyBlockChunkGenerator)) return;
-        BlockPos worldSpawn = spawnChunk.getMiddleBlockPosition(spawnHeight);
+            ServerLevel Silian_level,
+            ServerLevelData Silian_levelData,
+            boolean Silian_bonusChest,
+            boolean Silian_debugWorld,
+            CallbackInfo Silian_ci,
+            ServerChunkCache Silian_serverChunkManager,
+            ChunkPos Silian_spawnChunk,
+            int Silian_spawnHeight) {
+        ServerChunkCache Silian_chunkManager = Silian_level.getChunkSource();
+        ChunkGenerator Silian_chunkGenerator = Silian_chunkManager.getGenerator();
+        if (!(Silian_chunkGenerator instanceof SkyBlockChunkGenerator)) return;
+        BlockPos Silian_worldSpawn = Silian_spawnChunk.getMiddleBlockPosition(Silian_spawnHeight);
 
-        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureSeed(level.getSeed(), spawnChunk.x, spawnChunk.z);
+        WorldgenRandom Silian_random = new WorldgenRandom(new LegacyRandomSource(0));
+        Silian_random.setLargeFeatureSeed(Silian_level.getSeed(), Silian_spawnChunk.x, Silian_spawnChunk.z);
 
-        Holder.Reference<ConfiguredFeature<?, ?>> spawnPlatformFeature = level.registryAccess()
+        Holder.Reference<ConfiguredFeature<?, ?>> spawnPlatformFeature = Silian_level.registryAccess()
                 .registryOrThrow(Registries.CONFIGURED_FEATURE)
                 .getHolderOrThrow(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM);
 
-        if (!spawnPlatformFeature.value().place(level, chunkGenerator, random, worldSpawn)) {
+        if (!spawnPlatformFeature.value().place(Silian_level, Silian_chunkGenerator, Silian_random, Silian_worldSpawn)) {
             SkyAdditionsSettings.LOG.error("Couldn't generate spawn platform");
         }
 
-        ci.cancel();
+        Silian_ci.cancel();
     }
 }

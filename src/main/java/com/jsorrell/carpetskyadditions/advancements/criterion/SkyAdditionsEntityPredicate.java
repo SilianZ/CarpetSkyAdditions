@@ -20,38 +20,38 @@ public class SkyAdditionsEntityPredicate {
         this.steppingOnLocation = steppingOnLocation;
     }
 
-    public boolean matches(ServerLevel level, Vec3 position, Entity entity) {
+    public boolean matches(ServerLevel Silian_level, Vec3 Silian_position, Entity Silian_entity) {
         if (this == ANY) return true;
-        if (entity == null) return false;
+        if (Silian_entity == null) return false;
 
-        if (!location.matches(level, entity.getX(), entity.getY(), entity.getZ())) return false;
+        if (!location.matches(Silian_level, Silian_entity.getX(), Silian_entity.getY(), Silian_entity.getZ())) return false;
 
         if (steppingOnLocation != SkyAdditionsLocationPredicate.ANY) {
-            Vec3 stepPos = Vec3.atCenterOf(entity.getOnPos());
-            if (!steppingOnLocation.matches(level, stepPos.x(), stepPos.y(), stepPos.z())) {
+            Vec3 Silian_stepPos = Vec3.atCenterOf(Silian_entity.getOnPos());
+            if (!steppingOnLocation.matches(Silian_level, Silian_stepPos.x(), Silian_stepPos.y(), Silian_stepPos.z())) {
                 return false;
             }
         }
         return true;
     }
 
-    public static SkyAdditionsEntityPredicate fromJson(JsonElement json) {
-        if (json == null || json.isJsonNull()) return ANY;
+    public static SkyAdditionsEntityPredicate fromJson(JsonElement Silian_json) {
+        if (Silian_json == null || Silian_json.isJsonNull()) return ANY;
 
-        JsonObject jsonObject = GsonHelper.convertToJsonObject(json, "entity");
-        SkyAdditionsLocationPredicate locationPredicate =
-                SkyAdditionsLocationPredicate.fromJson(jsonObject.get("location"));
-        SkyAdditionsLocationPredicate locationPredicate2 =
-                SkyAdditionsLocationPredicate.fromJson(jsonObject.get("stepping_on"));
-        return new SkyAdditionsEntityPredicate(locationPredicate, locationPredicate2);
+        JsonObject Silian_jsonObject = GsonHelper.convertToJsonObject(Silian_json, "entity");
+        SkyAdditionsLocationPredicate Silian_locationPredicate =
+                SkyAdditionsLocationPredicate.fromJson(Silian_jsonObject.get("location"));
+        SkyAdditionsLocationPredicate Silian_locationPredicate2 =
+                SkyAdditionsLocationPredicate.fromJson(Silian_jsonObject.get("stepping_on"));
+        return new SkyAdditionsEntityPredicate(Silian_locationPredicate, Silian_locationPredicate2);
     }
 
     public JsonElement serializeToJson() {
         if (this == ANY) return JsonNull.INSTANCE;
 
-        JsonObject jsonObject = new JsonObject();
-        jsonObject.add("location", location.serializeToJson());
-        jsonObject.add("stepping_on", steppingOnLocation.serializeToJson());
-        return jsonObject;
+        JsonObject Silian_jsonObject = new JsonObject();
+        Silian_jsonObject.add("location", location.serializeToJson());
+        Silian_jsonObject.add("stepping_on", steppingOnLocation.serializeToJson());
+        return Silian_jsonObject;
     }
 }

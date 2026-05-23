@@ -26,18 +26,18 @@ public class EnchantmentHelperMixin {
                             target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"),
             locals = LocalCapture.CAPTURE_FAILSOFT)
     private static void forceAllowSwiftSneak(
-            int modifiedEnchantingLevel,
-            ItemStack stack,
-            boolean allowTreasure,
-            CallbackInfoReturnable<List<EnchantmentInstance>> cir,
-            List<EnchantmentInstance> enchantmentList,
-            Item item) {
-        if (stack.hasTag() && stack.getTag().contains(SWIFT_SNEAK_ENCHANTABLE_TAG)) {
-            if (Enchantments.SWIFT_SNEAK.category.canEnchant(stack.getItem()) || stack.is(Items.BOOK)) {
-                for (int level = 3; 1 <= level; --level) {
-                    if (SkyAdditionsEnchantmentHelper.getSwiftSneakMinCost(level) <= modifiedEnchantingLevel
-                            && modifiedEnchantingLevel <= SkyAdditionsEnchantmentHelper.getSwiftSneakMaxCost(level)) {
-                        enchantmentList.add(new EnchantmentInstance(Enchantments.SWIFT_SNEAK, level));
+            int Silian_modifiedEnchantingLevel,
+            ItemStack Silian_stack,
+            boolean Silian_allowTreasure,
+            CallbackInfoReturnable<List<EnchantmentInstance>> Silian_cir,
+            List<EnchantmentInstance> Silian_enchantmentList,
+            Item Silian_item) {
+        if (Silian_stack.hasTag() && Silian_stack.getTag().contains(SWIFT_SNEAK_ENCHANTABLE_TAG)) {
+            if (Enchantments.SWIFT_SNEAK.category.canEnchant(Silian_stack.getItem()) || Silian_stack.is(Items.BOOK)) {
+                for (int Silian_level = 3; 1 <= Silian_level; --Silian_level) {
+                    if (SkyAdditionsEnchantmentHelper.getSwiftSneakMinCost(Silian_level) <= Silian_modifiedEnchantingLevel
+                            && Silian_modifiedEnchantingLevel <= SkyAdditionsEnchantmentHelper.getSwiftSneakMaxCost(Silian_level)) {
+                        Silian_enchantmentList.add(new EnchantmentInstance(Enchantments.SWIFT_SNEAK, Silian_level));
                         break;
                     }
                 }

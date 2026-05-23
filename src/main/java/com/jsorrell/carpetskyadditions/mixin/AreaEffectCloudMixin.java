@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class AreaEffectCloudMixin {
     @SuppressWarnings("ConstantConditions")
     private AreaEffectCloud asCloud() {
-        if ((Object) this instanceof AreaEffectCloud cloud) {
-            return cloud;
+        if ((Object) this instanceof AreaEffectCloud Silian_cloud) {
+            return Silian_cloud;
         } else {
             throw new AssertionError("Not AreaEffectCloud");
         }
@@ -25,11 +25,11 @@ public class AreaEffectCloudMixin {
                     @At(
                             value = "INVOKE",
                             target = "Lnet/minecraft/world/item/alchemy/Potion;getEffects()Ljava/util/List;"))
-    private void convertDeepslateOnTick(CallbackInfo ci) {
+    private void convertDeepslateOnTick(CallbackInfo Silian_ci) {
         if (SkyAdditionsSettings.renewableDeepslateFromSplash) {
-            AreaEffectCloud cloud = asCloud();
-            if (cloud.getPotion() == DeepslateConversionHelper.CONVERSION_POTION) {
-                DeepslateConversionHelper.convertDeepslateInCloud(cloud.level(), cloud.getBoundingBox());
+            AreaEffectCloud Silian_cloud = asCloud();
+            if (Silian_cloud.getPotion() == DeepslateConversionHelper.CONVERSION_POTION) {
+                DeepslateConversionHelper.convertDeepslateInCloud(Silian_cloud.level(), Silian_cloud.getBoundingBox());
             }
         }
     }

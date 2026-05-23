@@ -49,9 +49,9 @@ public class SkyAdditionsSettings {
         }
 
         @Override
-        public Optional<FieldPair> fix(FieldPair fieldPair) {
-            fieldPair.setName("tallFlowersFromWanderingTrader");
-            return Optional.of(fieldPair);
+        public Optional<FieldPair> fix(FieldPair Silian_fieldPair) {
+            Silian_fieldPair.setName("tallFlowersFromWanderingTrader");
+            return Optional.of(Silian_fieldPair);
         }
     }
 
@@ -96,9 +96,9 @@ public class SkyAdditionsSettings {
         }
 
         @Override
-        public Optional<FieldPair> fix(FieldPair fieldPair) {
-            fieldPair.setName("shulkerSpawnsOnDragonKill");
-            return Optional.of(fieldPair);
+        public Optional<FieldPair> fix(FieldPair Silian_fieldPair) {
+            Silian_fieldPair.setName("shulkerSpawnsOnDragonKill");
+            return Optional.of(Silian_fieldPair);
         }
     }
 
@@ -124,18 +124,18 @@ public class SkyAdditionsSettings {
         }
 
         @Override
-        public Optional<FieldPair> fix(FieldPair fieldPair) {
-            if (fieldPair.getName().equals("foxesSpawnWithBerries")) {
-                fieldPair.setName("foxesSpawnWithSweetBerriesChance");
+        public Optional<FieldPair> fix(FieldPair Silian_fieldPair) {
+            if (Silian_fieldPair.getName().equals("foxesSpawnWithBerries")) {
+                Silian_fieldPair.setName("foxesSpawnWithSweetBerriesChance");
 
-                if ("true".equalsIgnoreCase(fieldPair.getValue())) {
-                    fieldPair.setValue("0.2");
-                } else if ("false".equalsIgnoreCase(fieldPair.getValue())) {
-                    fieldPair.setValue("0");
+                if ("true".equalsIgnoreCase(Silian_fieldPair.getValue())) {
+                    Silian_fieldPair.setValue("0.2");
+                } else if ("false".equalsIgnoreCase(Silian_fieldPair.getValue())) {
+                    Silian_fieldPair.setValue("0");
                 }
             }
 
-            return Optional.of(fieldPair);
+            return Optional.of(Silian_fieldPair);
         }
     }
 
@@ -168,9 +168,9 @@ public class SkyAdditionsSettings {
         }
 
         @Override
-        public Optional<FieldPair> fix(FieldPair fieldPair) {
-            fieldPair.setName("allayableVexes");
-            return Optional.of(fieldPair);
+        public Optional<FieldPair> fix(FieldPair Silian_fieldPair) {
+            Silian_fieldPair.setName("allayableVexes");
+            return Optional.of(Silian_fieldPair);
         }
     }
 
@@ -193,11 +193,11 @@ public class SkyAdditionsSettings {
     private static class RenewableDeepslateSetting extends Validator<String> {
         @Override
         public String validate(
-                CommandSourceStack source, CarpetRule<String> currentRule, String newValue, String string) {
-            SkyAdditionsSettings.doRenewableDeepslate = !"false".equalsIgnoreCase(newValue);
-            SkyAdditionsSettings.renewableDeepslateFromSplash = "true".equalsIgnoreCase(newValue);
+                CommandSourceStack Silian_source, CarpetRule<String> Silian_currentRule, String Silian_newValue, String Silian_string) {
+            SkyAdditionsSettings.doRenewableDeepslate = !"false".equalsIgnoreCase(Silian_newValue);
+            SkyAdditionsSettings.renewableDeepslateFromSplash = "true".equalsIgnoreCase(Silian_newValue);
 
-            return newValue;
+            return Silian_newValue;
         }
     }
 
@@ -227,11 +227,11 @@ public class SkyAdditionsSettings {
     private static class SuspiciousSniffersSetting extends Validator<String> {
         @Override
         public String validate(
-                CommandSourceStack source, CarpetRule<String> currentRule, String newValue, String string) {
-            SkyAdditionsSettings.doSuspiciousSniffers = !"false".equalsIgnoreCase(newValue);
-            SkyAdditionsSettings.ironFromSniffers = "true".equalsIgnoreCase(newValue);
+                CommandSourceStack Silian_source, CarpetRule<String> Silian_currentRule, String Silian_newValue, String Silian_string) {
+            SkyAdditionsSettings.doSuspiciousSniffers = !"false".equalsIgnoreCase(Silian_newValue);
+            SkyAdditionsSettings.ironFromSniffers = "true".equalsIgnoreCase(Silian_newValue);
 
-            return newValue;
+            return Silian_newValue;
         }
     }
 
@@ -258,8 +258,8 @@ public class SkyAdditionsSettings {
     public static class WanderingTraderSpawnChanceValidator extends Validator<Double> {
         @Override
         public Double validate(
-                CommandSourceStack source, CarpetRule<Double> currentRule, Double newValue, String string) {
-            return (0.025 <= newValue && newValue <= 1) ? newValue : null;
+                CommandSourceStack Silian_source, CarpetRule<Double> Silian_currentRule, Double Silian_newValue, String Silian_string) {
+            return (0.025 <= Silian_newValue && Silian_newValue <= 1) ? Silian_newValue : null;
         }
 
         @Override
@@ -278,8 +278,8 @@ public class SkyAdditionsSettings {
     /* Wandering Trader Spawn Rate */
     public static class POSITIVE_NUMBER<T extends Number> extends Validator<T> {
         @Override
-        public T validate(CommandSourceStack source, CarpetRule<T> currentRule, T newValue, String string) {
-            return 0 < newValue.doubleValue() ? newValue : null;
+        public T validate(CommandSourceStack Silian_source, CarpetRule<T> Silian_currentRule, T Silian_newValue, String Silian_string) {
+            return 0 < Silian_newValue.doubleValue() ? Silian_newValue : null;
         }
 
         @Override

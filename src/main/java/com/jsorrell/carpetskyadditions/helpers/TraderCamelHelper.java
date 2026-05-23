@@ -22,68 +22,68 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class TraderCamelHelper {
-    public static boolean tradersRideCamelsAt(Level level, BlockPos pos) {
+    public static boolean tradersRideCamelsAt(Level Silian_level, BlockPos Silian_pos) {
         return SkyAdditionsSettings.traderCamels
-                && level.getBiome(pos).is(SkyAdditionsBiomeTags.WANDERING_TRADER_SPAWNS_ON_CAMEL);
+                && Silian_level.getBiome(Silian_pos).is(SkyAdditionsBiomeTags.WANDERING_TRADER_SPAWNS_ON_CAMEL);
     }
 
-    public static boolean isMountedTrader(WanderingTrader trader) {
-        return getTraderCamel(trader) != null;
+    public static boolean isMountedTrader(WanderingTrader Silian_trader) {
+        return getTraderCamel(Silian_trader) != null;
     }
 
-    public static Camel getTraderCamel(WanderingTrader trader) {
-        if (trader.getControlledVehicle() instanceof Camel camel && SkyAdditionsSettings.traderCamels) {
-            return camel;
+    public static Camel getTraderCamel(WanderingTrader Silian_trader) {
+        if (Silian_trader.getControlledVehicle() instanceof Camel Silian_camel && SkyAdditionsSettings.traderCamels) {
+            return Silian_camel;
         }
         return null;
     }
 
-    public static boolean isTraderCamel(Camel camel) {
-        return camel.getControllingPassenger() instanceof WanderingTrader && SkyAdditionsSettings.traderCamels;
+    public static boolean isTraderCamel(Camel Silian_camel) {
+        return Silian_camel.getControllingPassenger() instanceof WanderingTrader && SkyAdditionsSettings.traderCamels;
     }
 
     public static class MountedTraderWanderToPositionGoal extends Goal {
-        final WanderingTrader trader;
-        final double stopDistance;
-        final double speedModifier;
+        final WanderingTrader Silian_trader;
+        final double Silian_stopDistance;
+        final double Silian_speedModifier;
 
-        public MountedTraderWanderToPositionGoal(WanderingTrader trader, double stopDistance, double speedModifier) {
-            this.trader = trader;
-            this.stopDistance = stopDistance;
-            this.speedModifier = speedModifier;
+        public MountedTraderWanderToPositionGoal(WanderingTrader Silian_trader, double Silian_stopDistance, double Silian_speedModifier) {
+            this.trader = Silian_trader;
+            this.stopDistance = Silian_stopDistance;
+            this.speedModifier = Silian_speedModifier;
             setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
         @Override
         public void stop() {
-            trader.setWanderTarget(null);
-            trader.getNavigation().stop();
+            Silian_trader.setWanderTarget(null);
+            Silian_trader.getNavigation().stop();
         }
 
         @Override
         public boolean canUse() {
-            BlockPos target = ((WanderingTraderAccessor) trader).getWanderTarget();
-            return target != null && isTooFarAway(target, stopDistance);
+            BlockPos Silian_target = ((WanderingTraderAccessor) Silian_trader).getWanderTarget();
+            return Silian_target != null && isTooFarAway(Silian_target, Silian_stopDistance);
         }
 
         @Override
         public void tick() {
-            BlockPos target = ((WanderingTraderAccessor) trader).getWanderTarget();
-            if (target != null && trader.getNavigation().isDone()) {
-                if (isTooFarAway(target, 10.0)) {
-                    Vec3 directionTowardTarget = Vec3.atLowerCornerOf(target)
-                            .subtract(trader.position())
+            BlockPos Silian_target = ((WanderingTraderAccessor) Silian_trader).getWanderTarget();
+            if (Silian_target != null && Silian_trader.getNavigation().isDone()) {
+                if (isTooFarAway(Silian_target, 10.0)) {
+                    Vec3 Silian_directionTowardTarget = Vec3.atLowerCornerOf(Silian_target)
+                            .subtract(Silian_trader.position())
                             .normalize();
-                    Vec3 partialTarget = directionTowardTarget.scale(10.0).add(trader.position());
-                    trader.getNavigation().moveTo(partialTarget.x, partialTarget.y, partialTarget.z, speedModifier);
+                    Vec3 Silian_partialTarget = Silian_directionTowardTarget.scale(10.0).add(Silian_trader.position());
+                    Silian_trader.getNavigation().moveTo(Silian_partialTarget.x, Silian_partialTarget.y, Silian_partialTarget.z, Silian_speedModifier);
                 } else {
-                    trader.getNavigation().moveTo(target.getX(), target.getY(), target.getZ(), speedModifier);
+                    Silian_trader.getNavigation().moveTo(Silian_target.getX(), Silian_target.getY(), Silian_target.getZ(), Silian_speedModifier);
                 }
             }
         }
 
-        private boolean isTooFarAway(BlockPos pos, double distance) {
-            return !pos.closerToCenterThan(trader.position(), distance);
+        private boolean isTooFarAway(BlockPos Silian_pos, double Silian_distance) {
+            return !Silian_pos.closerToCenterThan(Silian_trader.position(), Silian_distance);
         }
     }
 
@@ -103,38 +103,38 @@ public class TraderCamelHelper {
                 return false;
             }
 
-            Entity vehicle = villager.getVehicle();
-            if (vehicle == null) {
+            Entity Silian_vehicle = villager.getVehicle();
+            if (Silian_vehicle == null) {
                 if (!villager.onGround()) return false;
             } else {
-                if (!vehicle.onGround()) return false;
+                if (!Silian_vehicle.onGround()) return false;
             }
 
             if (villager.hurtMarked) {
                 return false;
             } else {
-                Player player = villager.getTradingPlayer();
-                if (player == null) {
+                Player Silian_player = villager.getTradingPlayer();
+                if (Silian_player == null) {
                     return false;
-                } else if (villager.distanceToSqr(player) > 16.0) {
+                } else if (villager.distanceToSqr(Silian_player) > 16.0) {
                     return false;
                 } else {
-                    return player.containerMenu != null;
+                    return Silian_player.containerMenu != null;
                 }
             }
         }
     }
 
     public static class TraderCamelAI {
-        public static Brain<?> makeBrain(Brain<Camel> brain) {
-            initCoreActivity(brain);
-            brain.setCoreActivities(ImmutableSet.of(Activity.CORE));
-            brain.useDefaultActivity();
-            return brain;
+        public static Brain<?> makeBrain(Brain<Camel> Silian_brain) {
+            initCoreActivity(Silian_brain);
+            Silian_brain.setCoreActivities(ImmutableSet.of(Activity.CORE));
+            Silian_brain.useDefaultActivity();
+            return Silian_brain;
         }
 
-        private static void initCoreActivity(Brain<Camel> brain) {
-            brain.addActivity(
+        private static void initCoreActivity(Brain<Camel> Silian_brain) {
+            Silian_brain.addActivity(
                     Activity.CORE,
                     0,
                     ImmutableList.of(

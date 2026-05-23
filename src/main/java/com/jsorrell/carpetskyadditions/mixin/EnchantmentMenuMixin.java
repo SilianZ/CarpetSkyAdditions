@@ -38,24 +38,24 @@ public class EnchantmentMenuMixin {
                             target =
                                     "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;selectEnchantment(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/item/ItemStack;IZ)Ljava/util/List;"))
     private List<EnchantmentInstance> addSwiftSneak(
-            RandomSource random, ItemStack stack, int level, boolean allowTreasure) {
+            RandomSource Silian_random, ItemStack Silian_stack, int Silian_level, boolean Silian_allowTreasure) {
         if (SkyAdditionsSettings.renewableSwiftSneak) {
-            boolean hasWardenNearby = access.evaluate((world, blockPos) -> {
-                        AABB box = new AABB(blockPos).inflate(MAX_WARDEN_DISTANCE_FOR_SWIFT_SNEAK);
+            boolean Silian_hasWardenNearby = access.evaluate((Silian_world, Silian_blockPos) -> {
+                        AABB Silian_box = new AABB(Silian_blockPos).inflate(MAX_WARDEN_DISTANCE_FOR_SWIFT_SNEAK);
                         // Center of table's hitbox
-                        Vec3 tablePos = Vec3.atBottomCenterOf(blockPos).relative(Direction.UP, 0.375);
-                        Predicate<Warden> rangePredicate =
-                                e -> e.position().closerThan(tablePos, MAX_WARDEN_DISTANCE_FOR_SWIFT_SNEAK);
-                        List<Warden> wardenEntities = world.getEntitiesOfClass(Warden.class, box, rangePredicate);
-                        return !wardenEntities.isEmpty();
+                        Vec3 Silian_tablePos = Vec3.atBottomCenterOf(Silian_blockPos).relative(Direction.UP, 0.375);
+                        Predicate<Warden> Silian_rangePredicate =
+                                Silian_e -> Silian_e.position().closerThan(Silian_tablePos, MAX_WARDEN_DISTANCE_FOR_SWIFT_SNEAK);
+                        List<Warden> Silian_wardenEntities = Silian_world.getEntitiesOfClass(Warden.class, Silian_box, Silian_rangePredicate);
+                        return !Silian_wardenEntities.isEmpty();
                     })
                     .orElseThrow();
 
-            if (hasWardenNearby) {
-                stack = new ItemStack(stack.getItem(), stack.getCount());
-                stack.addTagElement(SWIFT_SNEAK_ENCHANTABLE_TAG, ByteTag.ONE);
+            if (Silian_hasWardenNearby) {
+                Silian_stack = new ItemStack(Silian_stack.getItem(), Silian_stack.getCount());
+                Silian_stack.addTagElement(SWIFT_SNEAK_ENCHANTABLE_TAG, ByteTag.ONE);
             }
         }
-        return EnchantmentHelper.selectEnchantment(random, stack, level, allowTreasure);
+        return EnchantmentHelper.selectEnchantment(Silian_random, Silian_stack, Silian_level, Silian_allowTreasure);
     }
 }

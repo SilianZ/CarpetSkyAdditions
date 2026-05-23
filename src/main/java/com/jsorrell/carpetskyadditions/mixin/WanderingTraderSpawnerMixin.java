@@ -51,7 +51,7 @@ public abstract class WanderingTraderSpawnerMixin {
     private RandomSource random;
 
     @Shadow
-    protected abstract boolean spawn(ServerLevel level);
+    protected abstract boolean spawn(ServerLevel Silian_level);
 
     @Unique
     private boolean usesDefaultSettings() {
@@ -62,15 +62,15 @@ public abstract class WanderingTraderSpawnerMixin {
     // For some reason vanilla has 2 probability guards that do nothing but makes the chance not be able to go above 0.1
     // Merging these two checks will slightly change the chance of resetting the spawn chance when no players are online
     @Redirect(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
-    private int skipSecondChanceCheck(RandomSource random, int bound) {
-        return 100 < spawnChance ? 0 : random.nextInt(bound);
+    private int skipSecondChanceCheck(RandomSource random, int Silian_bound) {
+        return 100 < spawnChance ? 0 : random.nextInt(Silian_bound);
     }
 
     @Unique
-    private boolean hasEnoughSpace(BlockGetter level, BlockPos pos) {
-        for (BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 2, 1))) {
-            if (!level.getBlockState(blockPos)
-                    .getCollisionShape(level, blockPos)
+    private boolean hasEnoughSpace(BlockGetter Silian_level, BlockPos Silian_pos) {
+        for (BlockPos Silian_blockPos : BlockPos.betweenClosed(Silian_pos.offset(-1, 0, -1), Silian_pos.offset(1, 2, 1))) {
+            if (!Silian_level.getBlockState(Silian_blockPos)
+                    .getCollisionShape(Silian_level, Silian_blockPos)
                     .isEmpty()) {
                 return false;
             }
@@ -89,59 +89,59 @@ public abstract class WanderingTraderSpawnerMixin {
             cancellable = true,
             locals = LocalCapture.CAPTURE_FAILSOFT)
     private void spawnTrader(
-            ServerLevel serverLevel,
-            CallbackInfoReturnable<Boolean> cir,
-            Player player,
-            BlockPos playerPos,
-            int i,
-            PoiManager poiManager,
-            Optional<BlockPos> optional,
-            BlockPos playerOrMeetingPos,
-            BlockPos spawnPos) {
-        if (!TraderCamelHelper.tradersRideCamelsAt(serverLevel, spawnPos)) {
+            ServerLevel Silian_serverLevel,
+            CallbackInfoReturnable<Boolean> Silian_cir,
+            Player Silian_player,
+            BlockPos Silian_playerPos,
+            int Silian_i,
+            PoiManager Silian_poiManager,
+            Optional<BlockPos> Silian_optional,
+            BlockPos Silian_playerOrMeetingPos,
+            BlockPos Silian_spawnPos) {
+        if (!TraderCamelHelper.tradersRideCamelsAt(Silian_serverLevel, Silian_spawnPos)) {
             return;
         }
 
-        if (hasEnoughSpace(serverLevel, spawnPos)) {
-            if (serverLevel.getBiome(spawnPos).is(BiomeTags.WITHOUT_WANDERING_TRADER_SPAWNS)) {
-                cir.setReturnValue(false);
+        if (hasEnoughSpace(Silian_serverLevel, Silian_spawnPos)) {
+            if (Silian_serverLevel.getBiome(Silian_spawnPos).is(BiomeTags.WITHOUT_WANDERING_TRADER_SPAWNS)) {
+                Silian_cir.setReturnValue(false);
                 return;
             }
 
-            Camel traderCamel = EntityType.CAMEL.spawn(serverLevel, spawnPos, MobSpawnType.EVENT);
-            if (traderCamel != null) {
-                WanderingTrader wanderingTrader = EntityType.WANDERING_TRADER.create(serverLevel);
-                if (wanderingTrader != null) {
-                    serverLevelData.setWanderingTraderId(wanderingTrader.getUUID());
-                    wanderingTrader.setDespawnDelay(48000);
+            Camel Silian_traderCamel = EntityType.CAMEL.spawn(Silian_serverLevel, Silian_spawnPos, MobSpawnType.EVENT);
+            if (Silian_traderCamel != null) {
+                WanderingTrader Silian_wanderingTrader = EntityType.WANDERING_TRADER.create(Silian_serverLevel);
+                if (Silian_wanderingTrader != null) {
+                    serverLevelData.setWanderingTraderId(Silian_wanderingTrader.getUUID());
+                    Silian_wanderingTrader.setDespawnDelay(48000);
 
-                    traderCamel.equipSaddle(null);
-                    wanderingTrader.moveTo(
-                            traderCamel.getX(), traderCamel.getY(), traderCamel.getZ(), traderCamel.getYRot(), 0.0F);
-                    wanderingTrader.startRiding(traderCamel, true);
-                    wanderingTrader.setWanderTarget(playerOrMeetingPos);
-                    wanderingTrader.restrictTo(playerOrMeetingPos, 16);
-                    serverLevel.addFreshEntity(wanderingTrader);
-                    cir.setReturnValue(true);
+                    Silian_traderCamel.equipSaddle(null);
+                    Silian_wanderingTrader.moveTo(
+                            Silian_traderCamel.getX(), Silian_traderCamel.getY(), Silian_traderCamel.getZ(), Silian_traderCamel.getYRot(), 0.0F);
+                    Silian_wanderingTrader.startRiding(Silian_traderCamel, true);
+                    Silian_wanderingTrader.setWanderTarget(Silian_playerOrMeetingPos);
+                    Silian_wanderingTrader.restrictTo(Silian_playerOrMeetingPos, 16);
+                    Silian_serverLevel.addFreshEntity(Silian_wanderingTrader);
+                    Silian_cir.setReturnValue(true);
                     return;
                 }
-                cir.setReturnValue(false);
+                Silian_cir.setReturnValue(false);
             }
         }
     }
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     public void tick(
-            ServerLevel level, boolean spawnMonsters, boolean spawnAnimals, CallbackInfoReturnable<Integer> cir) {
+            ServerLevel Silian_level, boolean Silian_spawnMonsters, boolean Silian_spawnAnimals, CallbackInfoReturnable<Integer> Silian_cir) {
         // Ensure we don't make changes when the settings are default
         // It should be the same, but it's safer to just use the vanilla version
         if (usesDefaultSettings()) {
             return;
         }
 
-        cir.setReturnValue(0);
+        Silian_cir.setReturnValue(0);
 
-        if (!level.getGameRules().getBoolean(GameRules.RULE_DO_TRADER_SPAWNING)) {
+        if (!Silian_level.getGameRules().getBoolean(GameRules.RULE_DO_TRADER_SPAWNING)) {
             return;
         }
 
@@ -158,19 +158,19 @@ public abstract class WanderingTraderSpawnerMixin {
 
         spawnDelay -= currentSpawnTimer;
 
-        boolean trySpawn = spawnDelay <= 0;
+        boolean Silian_trySpawn = spawnDelay <= 0;
 
-        spawnDelay = trySpawn ? SkyAdditionsSettings.wanderingTraderSpawnRate : spawnDelay;
+        spawnDelay = Silian_trySpawn ? SkyAdditionsSettings.wanderingTraderSpawnRate : spawnDelay;
         currentSpawnTimer = Math.min(1200, spawnDelay);
         tickDelay = currentSpawnTimer;
 
         serverLevelData.setWanderingTraderSpawnDelay(spawnDelay);
 
-        if (trySpawn && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
+        if (Silian_trySpawn && Silian_level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
             // Bound changed for high spawn chances b/c the 90% chance for trySpawn to fail is removed
-            if (random.nextInt(100 < spawnChance ? 1000 : 100) < spawnChance && spawn(level)) {
+            if (random.nextInt(100 < spawnChance ? 1000 : 100) < spawnChance && spawn(Silian_level)) {
                 spawnChance = 25;
-                cir.setReturnValue(1);
+                Silian_cir.setReturnValue(1);
             } else {
                 spawnChance = Mth.clamp(spawnChance + 25, 25, (int)
                         Math.round(SkyAdditionsSettings.maxWanderingTraderSpawnChance * 1000d));

@@ -28,7 +28,7 @@ public class CreateWorldScreenMixin {
     @Inject(
             method = "openFresh(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V",
             at = @At("HEAD"))
-    private static void loadConfigFromFile(Minecraft client, Screen parent, CallbackInfo ci) {
+    private static void loadConfigFromFile(Minecraft Silian_client, Screen Silian_parent, CallbackInfo Silian_ci) {
         AutoConfig.getConfigHolder(SkyAdditionsConfig.class).load();
     }
 
@@ -41,9 +41,9 @@ public class CreateWorldScreenMixin {
                             target =
                                     "Lnet/minecraft/world/level/levelgen/presets/WorldPresets;NORMAL:Lnet/minecraft/resources/ResourceKey;"))
     private static ResourceKey<WorldPreset> setDefaultSelectedWorldPreset() {
-        SkyAdditionsConfig config =
+        SkyAdditionsConfig Silian_config =
                 AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        return config.defaultToSkyBlockWorld ? SkyAdditionsWorldPresets.SKYBLOCK : WorldPresets.NORMAL;
+        return Silian_config.defaultToSkyBlockWorld ? SkyAdditionsWorldPresets.SKYBLOCK : WorldPresets.NORMAL;
     }
 
     @Redirect(
@@ -53,16 +53,16 @@ public class CreateWorldScreenMixin {
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/world/level/levelgen/presets/WorldPresets;createNormalWorldDimensions(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/level/levelgen/WorldDimensions;"))
-    private static WorldDimensions setDefaultWorldGenSettings(RegistryAccess drm) {
-        SkyAdditionsConfig config =
+    private static WorldDimensions setDefaultWorldGenSettings(RegistryAccess Silian_drm) {
+        SkyAdditionsConfig Silian_config =
                 AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        if (config.defaultToSkyBlockWorld) {
-            return drm.registryOrThrow(Registries.WORLD_PRESET)
+        if (Silian_config.defaultToSkyBlockWorld) {
+            return Silian_drm.registryOrThrow(Registries.WORLD_PRESET)
                     .getHolderOrThrow(SkyAdditionsWorldPresets.SKYBLOCK)
                     .value()
                     .createWorldDimensions();
         } else {
-            return WorldPresets.createNormalWorldDimensions(drm);
+            return WorldPresets.createNormalWorldDimensions(Silian_drm);
         }
     }
 
@@ -73,7 +73,7 @@ public class CreateWorldScreenMixin {
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/client/gui/screens/worldselection/CreateWorldScreen;createDefaultLoadConfig(Lnet/minecraft/server/packs/repository/PackRepository;Lnet/minecraft/world/level/WorldDataConfiguration;)Lnet/minecraft/server/WorldLoader$InitConfig;"))
-    private static WorldDataConfiguration enableSkyAdditionsDatapacks(WorldDataConfiguration dc) {
-        return DataConfigurationHelper.updateDataConfiguration(dc);
+    private static WorldDataConfiguration enableSkyAdditionsDatapacks(WorldDataConfiguration Silian_dc) {
+        return DataConfigurationHelper.updateDataConfiguration(Silian_dc);
     }
 }

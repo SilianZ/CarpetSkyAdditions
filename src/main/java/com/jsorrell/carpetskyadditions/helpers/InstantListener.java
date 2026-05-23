@@ -39,16 +39,16 @@ public class InstantListener implements GameEventListener {
     }
 
     @Override
-    public boolean handleGameEvent(ServerLevel level, GameEvent event, GameEvent.Context context, Vec3 originPos) {
+    public boolean handleGameEvent(ServerLevel Silian_level, GameEvent Silian_event, GameEvent.Context Silian_context, Vec3 Silian_originPos) {
         if (onCooldown) {
             return false;
         }
 
-        if (!instantListenerConfig.canAccept(event, context)) {
+        if (!instantListenerConfig.canAccept(Silian_event, Silian_context)) {
             return false;
         }
 
-        instantListenerConfig.accept(level, this, originPos, event, context);
+        instantListenerConfig.accept(Silian_level, this, Silian_originPos, Silian_event, Silian_context);
         onCooldown = true;
         return true;
     }
@@ -58,36 +58,36 @@ public class InstantListener implements GameEventListener {
             return GameEventTags.VIBRATIONS;
         }
 
-        default boolean canAccept(GameEvent gameEvent, GameEvent.Context context) {
-            if (!gameEvent.is(getTag())) {
+        default boolean canAccept(GameEvent Silian_gameEvent, GameEvent.Context Silian_context) {
+            if (!Silian_gameEvent.is(getTag())) {
                 return false;
             }
-            Entity entity = context.sourceEntity();
-            if (entity != null) {
-                if (entity.isSpectator()) {
+            Entity Silian_entity = Silian_context.sourceEntity();
+            if (Silian_entity != null) {
+                if (Silian_entity.isSpectator()) {
                     return false;
                 }
-                if (entity.isSteppingCarefully() && gameEvent.is(GameEventTags.IGNORE_VIBRATIONS_SNEAKING)) {
-                    if (entity instanceof ServerPlayer serverPlayer) {
+                if (Silian_entity.isSteppingCarefully() && Silian_gameEvent.is(GameEventTags.IGNORE_VIBRATIONS_SNEAKING)) {
+                    if (Silian_entity instanceof ServerPlayer serverPlayer) {
                         CriteriaTriggers.AVOID_VIBRATION.trigger(serverPlayer);
                     }
                     return false;
                 }
-                if (entity.dampensVibrations()) {
+                if (Silian_entity.dampensVibrations()) {
                     return false;
                 }
             }
-            if (context.affectedState() != null) {
-                return !context.affectedState().is(BlockTags.DAMPENS_VIBRATIONS);
+            if (Silian_context.affectedState() != null) {
+                return !Silian_context.affectedState().is(BlockTags.DAMPENS_VIBRATIONS);
             }
             return true;
         }
 
         void accept(
-                ServerLevel level,
+                ServerLevel Silian_level,
                 GameEventListener listener,
-                Vec3 originPos,
-                GameEvent gameEvent,
-                GameEvent.Context context);
+                Vec3 Silian_originPos,
+                GameEvent Silian_gameEvent,
+                GameEvent.Context Silian_context);
     }
 }

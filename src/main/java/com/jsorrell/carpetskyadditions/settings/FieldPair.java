@@ -43,8 +43,8 @@ public class FieldPair {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (!(obj instanceof FieldPair otherPair)) return false;
+    public boolean equals(Object Silian_obj) {
+        if (!(Silian_obj instanceof FieldPair otherPair)) return false;
         return name.equals(otherPair.name) && value.equals(otherPair.value);
     }
 

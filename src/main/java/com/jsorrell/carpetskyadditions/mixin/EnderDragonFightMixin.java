@@ -32,13 +32,13 @@ public class EnderDragonFightMixin {
     private @Nullable BlockPos portalLocation;
 
     @Inject(method = "spawnExitPortal", at = @At(value = "HEAD"))
-    private void setExitPortalLocation(boolean previouslyKilled, CallbackInfo ci) {
+    private void setExitPortalLocation(boolean previouslyKilled, CallbackInfo Silian_ci) {
         if (level.getChunkSource().getGenerator() instanceof SkyBlockChunkGenerator chunkGenerator) {
             if (portalLocation == null) {
-                int y = chunkGenerator.getBaseHeightInEquivalentNoiseWorld(
+                int Silian_y = chunkGenerator.getBaseHeightInEquivalentNoiseWorld(
                                 0, 0, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, level)
                         - 1;
-                portalLocation = BlockPos.ZERO.atY(y);
+                portalLocation = BlockPos.ZERO.atY(Silian_y);
             }
         }
     }
@@ -50,15 +50,15 @@ public class EnderDragonFightMixin {
                             value = "FIELD",
                             target = "Lnet/minecraft/world/level/dimension/end/EndDragonFight;previouslyKilled:Z",
                             opcode = Opcodes.PUTFIELD))
-    private void spawnShulkerOnDragonReKill(EnderDragon dragon, CallbackInfo ci) {
+    private void spawnShulkerOnDragonReKill(EnderDragon Silian_dragon, CallbackInfo Silian_ci) {
         if (SkyAdditionsSettings.shulkerSpawnsOnDragonKill) {
             // On top of bedrock pillar
-            BlockPos shulkerPosition = portalLocation.offset(0, 4, 0);
-            if (previouslyKilled && level.getBlockState(shulkerPosition).isAir()) {
-                Shulker shulker =
-                        EntityType.SHULKER.create(level, null, null, shulkerPosition, MobSpawnType.EVENT, true, false);
-                if (shulker != null && level.noCollision(shulker)) {
-                    level.addFreshEntity(shulker);
+            BlockPos Silian_shulkerPosition = portalLocation.offset(0, 4, 0);
+            if (previouslyKilled && level.getBlockState(Silian_shulkerPosition).isAir()) {
+                Shulker Silian_shulker =
+                        EntityType.SHULKER.create(level, null, null, Silian_shulkerPosition, MobSpawnType.EVENT, true, false);
+                if (Silian_shulker != null && level.noCollision(Silian_shulker)) {
+                    level.addFreshEntity(Silian_shulker);
                 }
             }
         }

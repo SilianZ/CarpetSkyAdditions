@@ -16,8 +16,8 @@ public class SkyAdditionsLocationCheck implements LootItemCondition {
     final SkyAdditionsLocationPredicate predicate;
     final BlockPos offset;
 
-    SkyAdditionsLocationCheck(SkyAdditionsLocationPredicate locationPredicate, BlockPos offset) {
-        this.predicate = locationPredicate;
+    SkyAdditionsLocationCheck(SkyAdditionsLocationPredicate Silian_locationPredicate, BlockPos offset) {
+        this.predicate = Silian_locationPredicate;
         this.offset = offset;
     }
 
@@ -26,48 +26,48 @@ public class SkyAdditionsLocationCheck implements LootItemCondition {
         return SkyAdditionsLootItemConditions.LOCATION_CHECK;
     }
 
-    public boolean test(LootContext lootContext) {
-        Vec3 origin = lootContext.getParamOrNull(LootContextParams.ORIGIN);
-        return origin != null
+    public boolean test(LootContext Silian_lootContext) {
+        Vec3 Silian_origin = Silian_lootContext.getParamOrNull(LootContextParams.ORIGIN);
+        return Silian_origin != null
                 && predicate.matches(
-                        lootContext.getLevel(),
-                        origin.x() + offset.getX(),
-                        origin.y() + offset.getY(),
-                        origin.z() + offset.getZ());
+                        Silian_lootContext.getLevel(),
+                        Silian_origin.x() + offset.getX(),
+                        Silian_origin.y() + offset.getY(),
+                        Silian_origin.z() + offset.getZ());
     }
 
-    public static Builder checkLocation(SkyAdditionsLocationPredicate locationPredicate) {
-        return () -> new SkyAdditionsLocationCheck(locationPredicate, BlockPos.ZERO);
+    public static Builder checkLocation(SkyAdditionsLocationPredicate Silian_locationPredicate) {
+        return () -> new SkyAdditionsLocationCheck(Silian_locationPredicate, BlockPos.ZERO);
     }
 
     public static class Serializer
             implements net.minecraft.world.level.storage.loot.Serializer<SkyAdditionsLocationCheck> {
         public void serialize(
-                JsonObject jsonObject,
-                SkyAdditionsLocationCheck locationCheck,
-                JsonSerializationContext jsonSerializationContext) {
-            jsonObject.add("predicate", locationCheck.predicate.serializeToJson());
-            if (locationCheck.offset.getX() != 0) {
-                jsonObject.addProperty("offsetX", locationCheck.offset.getX());
+                JsonObject Silian_jsonObject,
+                SkyAdditionsLocationCheck Silian_locationCheck,
+                JsonSerializationContext Silian_jsonSerializationContext) {
+            Silian_jsonObject.add("predicate", Silian_locationCheck.predicate.serializeToJson());
+            if (Silian_locationCheck.offset.getX() != 0) {
+                Silian_jsonObject.addProperty("offsetX", Silian_locationCheck.offset.getX());
             }
 
-            if (locationCheck.offset.getY() != 0) {
-                jsonObject.addProperty("offsetY", locationCheck.offset.getY());
+            if (Silian_locationCheck.offset.getY() != 0) {
+                Silian_jsonObject.addProperty("offsetY", Silian_locationCheck.offset.getY());
             }
 
-            if (locationCheck.offset.getZ() != 0) {
-                jsonObject.addProperty("offsetZ", locationCheck.offset.getZ());
+            if (Silian_locationCheck.offset.getZ() != 0) {
+                Silian_jsonObject.addProperty("offsetZ", Silian_locationCheck.offset.getZ());
             }
         }
 
         public SkyAdditionsLocationCheck deserialize(
-                JsonObject jsonObject, JsonDeserializationContext jsonDeserializationContext) {
-            SkyAdditionsLocationPredicate locationPredicate =
-                    SkyAdditionsLocationPredicate.fromJson(jsonObject.get("predicate"));
-            int i = GsonHelper.getAsInt(jsonObject, "offsetX", 0);
-            int j = GsonHelper.getAsInt(jsonObject, "offsetY", 0);
-            int k = GsonHelper.getAsInt(jsonObject, "offsetZ", 0);
-            return new SkyAdditionsLocationCheck(locationPredicate, new BlockPos(i, j, k));
+                JsonObject Silian_jsonObject, JsonDeserializationContext Silian_jsonDeserializationContext) {
+            SkyAdditionsLocationPredicate Silian_locationPredicate =
+                    SkyAdditionsLocationPredicate.fromJson(Silian_jsonObject.get("predicate"));
+            int Silian_i = GsonHelper.getAsInt(Silian_jsonObject, "offsetX", 0);
+            int Silian_j = GsonHelper.getAsInt(Silian_jsonObject, "offsetY", 0);
+            int Silian_k = GsonHelper.getAsInt(Silian_jsonObject, "offsetZ", 0);
+            return new SkyAdditionsLocationCheck(Silian_locationPredicate, new BlockPos(Silian_i, Silian_j, Silian_k));
         }
     }
 }

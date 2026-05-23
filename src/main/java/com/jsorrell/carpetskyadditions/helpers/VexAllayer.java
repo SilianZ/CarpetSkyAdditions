@@ -58,9 +58,9 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
     }
 
     protected void convertToAllay() {
-        Allay allay = vex.convertTo(EntityType.ALLAY, false);
-        if (allay != null) {
-            float pitch =
+        Allay Silian_allay = vex.convertTo(EntityType.ALLAY, false);
+        if (Silian_allay != null) {
+            float Silian_pitch =
                     2.6f + (vex.level().random.nextFloat() - vex.level().random.nextFloat()) * 0.8f;
             vex.level()
                     .playSound(
@@ -71,18 +71,18 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                             SoundEvents.ZOMBIE_VILLAGER_CURE,
                             SoundSource.HOSTILE,
                             0.5f,
-                            pitch);
+                            Silian_pitch);
 
-            AABB criteriaTriggerBox = vex.getBoundingBox().inflate(20, 10, 20);
+            AABB Silian_criteriaTriggerBox = vex.getBoundingBox().inflate(20, 10, 20);
             vex.level()
-                    .getEntitiesOfClass(ServerPlayer.class, criteriaTriggerBox)
-                    .forEach(p -> SkyAdditionsCriteriaTriggers.ALLAY_VEX.trigger(p, vex, allay));
+                    .getEntitiesOfClass(ServerPlayer.class, Silian_criteriaTriggerBox)
+                    .forEach(Silian_p -> SkyAdditionsCriteriaTriggers.ALLAY_VEX.trigger(Silian_p, vex, Silian_allay));
         }
     }
 
-    public int getNote(int noteNum) {
+    public int getNote(int Silian_noteNum) {
         conversionRandom.setSeed(vex.getUUID().getLeastSignificantBits());
-        conversionRandom.consumeCount(noteNum);
+        conversionRandom.consumeCount(Silian_noteNum);
         return conversionRandom.nextInt(12);
     }
 
@@ -95,69 +95,69 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
         return GameEventTags.ALLAY_CAN_LISTEN;
     }
 
-    protected void listenToNote(ServerLevel level, int note) {
-        if (note % 12 == getNextNote()) {
+    protected void listenToNote(ServerLevel Silian_level, int Silian_note) {
+        if (Silian_note % 12 == getNextNote()) {
             numSuccessfulNotes++;
-            level.sendParticles(
+            Silian_level.sendParticles(
                     ParticleTypes.HEART,
                     vex.getRandomX(1),
                     vex.getRandomY() + 0.5,
                     vex.getRandomZ(1),
                     5,
-                    level.random.nextGaussian() * 0.02,
-                    level.random.nextGaussian() * 0.02,
-                    level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
                     1);
-            level.playSound(
+            Silian_level.playSound(
                     null,
                     vex,
                     SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM,
                     SoundSource.HOSTILE,
                     0.1f * (float) numSuccessfulNotes,
-                    (level.random.nextFloat() - level.random.nextFloat()) * 0.2f + 1.0f);
+                    (Silian_level.random.nextFloat() - Silian_level.random.nextFloat()) * 0.2f + 1.0f);
 
             if (5 <= numSuccessfulNotes) {
                 vexAllayed = true;
             }
         } else {
-            level.sendParticles(
+            Silian_level.sendParticles(
                     ParticleTypes.CRIT,
                     vex.getRandomX(1),
                     vex.getRandomY() + 1,
                     vex.getRandomZ(1),
                     5,
-                    level.random.nextGaussian() * 0.02,
-                    level.random.nextGaussian() * 0.02,
-                    level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
+                    Silian_level.random.nextGaussian() * 0.02,
                     0.2);
             numSuccessfulNotes = 0;
         }
     }
 
-    public void readFromNbt(CompoundTag nbt) {
-        if (nbt.contains(NUM_SUCCESSFUL_NOTES_KEY)) {
-            numSuccessfulNotes = nbt.getInt(NUM_SUCCESSFUL_NOTES_KEY);
+    public void readFromNbt(CompoundTag Silian_nbt) {
+        if (Silian_nbt.contains(NUM_SUCCESSFUL_NOTES_KEY)) {
+            numSuccessfulNotes = Silian_nbt.getInt(NUM_SUCCESSFUL_NOTES_KEY);
         }
     }
 
-    public void writeToNbt(CompoundTag nbt) {
+    public void writeToNbt(CompoundTag Silian_nbt) {
         if (SkyAdditionsSettings.allayableVexes) {
-            nbt.putInt(NUM_SUCCESSFUL_NOTES_KEY, numSuccessfulNotes);
+            Silian_nbt.putInt(NUM_SUCCESSFUL_NOTES_KEY, numSuccessfulNotes);
         }
     }
 
     @Override
     public void accept(
-            ServerLevel level,
-            GameEventListener listener,
-            Vec3 originPos,
-            GameEvent gameEvent,
-            GameEvent.Context emitter) {
-        if (SkyAdditionsSettings.allayableVexes && gameEvent == GameEvent.NOTE_BLOCK_PLAY) {
-            BlockState noteBlockState = level.getBlockState(BlockPos.containing(originPos));
-            if (noteBlockState.is(Blocks.NOTE_BLOCK)) {
-                int note = noteBlockState.getValue(NoteBlock.NOTE);
-                listenToNote(level, note);
+            ServerLevel Silian_level,
+            GameEventListener Silian_listener,
+            Vec3 Silian_originPos,
+            GameEvent Silian_gameEvent,
+            GameEvent.Context Silian_emitter) {
+        if (SkyAdditionsSettings.allayableVexes && Silian_gameEvent == GameEvent.NOTE_BLOCK_PLAY) {
+            BlockState Silian_noteBlockState = Silian_level.getBlockState(BlockPos.containing(Silian_originPos));
+            if (Silian_noteBlockState.is(Blocks.NOTE_BLOCK)) {
+                int Silian_note = Silian_noteBlockState.getValue(NoteBlock.NOTE);
+                listenToNote(Silian_level, Silian_note);
             }
         }
     }

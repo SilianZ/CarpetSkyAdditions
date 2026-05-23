@@ -19,15 +19,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class DispensePotionBehaviorMixin {
     @Inject(method = "execute", at = @At(value = "HEAD"), cancellable = true)
     private void addDeepslateConversionBehavior(
-            BlockSource pointer, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+            BlockSource Silian_pointer, ItemStack Silian_stack, CallbackInfoReturnable<ItemStack> Silian_cir) {
         if (SkyAdditionsSettings.doRenewableDeepslate) {
-            if (PotionUtils.getPotion(stack) == DeepslateConversionHelper.CONVERSION_POTION) {
-                ServerLevel level = pointer.getLevel();
-                BlockPos dispenserPos = pointer.getPos();
-                Direction dispenserFacing = pointer.getBlockState().getValue(DispenserBlock.FACING);
-                BlockPos targetPos = dispenserPos.relative(dispenserFacing);
-                if (DeepslateConversionHelper.convertDeepslateWithBottle(level, targetPos, dispenserPos)) {
-                    cir.setReturnValue(new ItemStack(Items.GLASS_BOTTLE));
+            if (PotionUtils.getPotion(Silian_stack) == DeepslateConversionHelper.CONVERSION_POTION) {
+                ServerLevel Silian_level = Silian_pointer.getLevel();
+                BlockPos Silian_dispenserPos = Silian_pointer.getPos();
+                Direction Silian_dispenserFacing = Silian_pointer.getBlockState().getValue(DispenserBlock.FACING);
+                BlockPos Silian_targetPos = Silian_dispenserPos.relative(Silian_dispenserFacing);
+                if (DeepslateConversionHelper.convertDeepslateWithBottle(Silian_level, Silian_targetPos, Silian_dispenserPos)) {
+                    Silian_cir.setReturnValue(new ItemStack(Items.GLASS_BOTTLE));
                 }
             }
         }
