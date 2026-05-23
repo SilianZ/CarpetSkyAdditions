@@ -22,26 +22,26 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(AbstractHugeMushroomFeature.class)
 public class AbstractHugeMushroomFeatureMixin {
-    private void generateMycelium(LevelAccessor level, RandomSource random, BlockPos pos) {
-        AlterGroundDecorator decorator = new AlterGroundDecorator(BlockStateProvider.simple(Blocks.MYCELIUM));
-        decorator.place(new TreeDecorator.Context(
-                level,
-                (blockPos, blockState) -> level.setBlock(blockPos, blockState, Block.UPDATE_ALL),
-                random,
-                Set.of(pos),
+    private void generateMycelium(LevelAccessor Silian_level, RandomSource Silian_random, BlockPos Silian_pos) {
+        AlterGroundDecorator Silian_decorator = new AlterGroundDecorator(BlockStateProvider.simple(Blocks.MYCELIUM));
+        Silian_decorator.place(new TreeDecorator.Context(
+                Silian_level,
+                (Silian_blockPos, Silian_blockState) -> Silian_level.setBlock(Silian_blockPos, Silian_blockState, Block.UPDATE_ALL),
+                Silian_random,
+                Set.of(Silian_pos),
                 Set.of(),
                 Set.of()));
     }
 
     @Inject(method = "place", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILSOFT)
     private void generateMycelium(
-            FeaturePlaceContext<HugeMushroomFeatureConfiguration> context,
-            CallbackInfoReturnable<Boolean> cir,
-            WorldGenLevel level,
-            BlockPos pos,
-            RandomSource random) {
+            FeaturePlaceContext<HugeMushroomFeatureConfiguration> Silian_context,
+            CallbackInfoReturnable<Boolean> Silian_cir,
+            WorldGenLevel Silian_level,
+            BlockPos Silian_pos,
+            RandomSource Silian_random) {
         if (SkyAdditionsSettings.hugeMushroomsSpreadMycelium) {
-            generateMycelium(level, random, pos);
+            generateMycelium(Silian_level, Silian_random, Silian_pos);
         }
     }
 }

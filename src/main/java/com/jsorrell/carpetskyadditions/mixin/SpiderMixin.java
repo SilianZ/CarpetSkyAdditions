@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Spider.class)
 public abstract class SpiderMixin extends Monster {
-    protected SpiderMixin(EntityType<? extends Monster> entityType, Level level) {
-        super(entityType, level);
+    protected SpiderMixin(EntityType<? extends Monster> Silian_entityType, Level Silian_level) {
+        super(Silian_entityType, Silian_level);
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -34,32 +34,32 @@ public abstract class SpiderMixin extends Monster {
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+    protected InteractionResult mobInteract(Player Silian_player, InteractionHand Silian_hand) {
         if (SkyAdditionsSettings.poisonousPotatoesConvertSpiders) {
-            ItemStack handStack = player.getItemInHand(hand);
-            if (handStack.is(Items.POISONOUS_POTATO) && getType() == EntityType.SPIDER) {
-                if (!player.getAbilities().instabuild) {
-                    handStack.shrink(1);
+            ItemStack Silian_handStack = Silian_player.getItemInHand(Silian_hand);
+            if (Silian_handStack.is(Items.POISONOUS_POTATO) && getType() == EntityType.SPIDER) {
+                if (!Silian_player.getAbilities().instabuild) {
+                    Silian_handStack.shrink(1);
                 }
 
-                CaveSpider caveSpider = convertTo(EntityType.CAVE_SPIDER, true);
-                if (caveSpider == null) {
+                CaveSpider Silian_caveSpider = convertTo(EntityType.CAVE_SPIDER, true);
+                if (Silian_caveSpider == null) {
                     return InteractionResult.SUCCESS;
                 }
 
                 // Copy status effects
-                getActiveEffects().forEach(caveSpider::addEffect);
+                getActiveEffects().forEach(Silian_caveSpider::addEffect);
                 // Add particles
-                caveSpider.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+                Silian_caveSpider.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
 
-                if (player instanceof ServerPlayer serverPlayer) {
-                    SkyAdditionsCriteriaTriggers.CONVERT_SPIDER.trigger(serverPlayer, asSpider(), caveSpider);
+                if (Silian_player instanceof ServerPlayer serverPlayer) {
+                    SkyAdditionsCriteriaTriggers.CONVERT_SPIDER.trigger(serverPlayer, asSpider(), Silian_caveSpider);
                 }
                 playSound(
                         SoundEvents.ZOMBIE_VILLAGER_CURE, 1.0f + random.nextFloat(), random.nextFloat() * 0.7f + 0.3f);
                 return InteractionResult.SUCCESS;
             }
         }
-        return super.mobInteract(player, hand);
+        return super.mobInteract(Silian_player, Silian_hand);
     }
 }

@@ -25,8 +25,8 @@ public abstract class ThrownPotionMixin extends ThrowableItemProjectile {
     @Shadow
     protected abstract boolean isLingering();
 
-    public ThrownPotionMixin(EntityType<? extends ThrowableItemProjectile> entityType, Level level) {
-        super(entityType, level);
+    public ThrownPotionMixin(EntityType<? extends ThrowableItemProjectile> Silian_entityType, Level Silian_level) {
+        super(Silian_entityType, Silian_level);
     }
 
     @Inject(
@@ -37,24 +37,24 @@ public abstract class ThrownPotionMixin extends ThrowableItemProjectile {
                             target =
                                     "Lnet/minecraft/world/item/alchemy/PotionUtils;getMobEffects(Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;"),
             locals = LocalCapture.CAPTURE_FAILSOFT)
-    private void onThickPotionCollision(HitResult hitResult, CallbackInfo ci, ItemStack stack, Potion potion) {
+    private void onThickPotionCollision(HitResult Silian_hitResult, CallbackInfo Silian_ci, ItemStack Silian_stack, Potion Silian_potion) {
         if (SkyAdditionsSettings.renewableDeepslateFromSplash) {
-            if (potion == DeepslateConversionHelper.CONVERSION_POTION) {
-                Vec3 hitPos = hitResult.getType() == HitResult.Type.BLOCK ? hitResult.getLocation() : position();
+            if (Silian_potion == DeepslateConversionHelper.CONVERSION_POTION) {
+                Vec3 Silian_hitPos = Silian_hitResult.getType() == HitResult.Type.BLOCK ? Silian_hitResult.getLocation() : position();
                 if (isLingering()) {
                     // Create the cloud b/c vanilla doesn't when there are no potion effects
-                    AreaEffectCloud cloud = new AreaEffectCloud(level(), hitPos.x(), hitPos.y(), hitPos.z());
-                    cloud.setRadius(3.0f);
-                    cloud.setWaitTime(10);
-                    cloud.setRadiusPerTick(-cloud.getRadius() / cloud.getDuration());
-                    cloud.setPotion(potion);
-                    CompoundTag nbt = stack.getTag();
-                    if (nbt != null && nbt.contains("CustomPotionColor", Tag.TAG_ANY_NUMERIC)) {
-                        cloud.setFixedColor(nbt.getInt("CustomPotionColor"));
+                    AreaEffectCloud Silian_cloud = new AreaEffectCloud(level(), Silian_hitPos.x(), Silian_hitPos.y(), Silian_hitPos.z());
+                    Silian_cloud.setRadius(3.0f);
+                    Silian_cloud.setWaitTime(10);
+                    Silian_cloud.setRadiusPerTick(-Silian_cloud.getRadius() / Silian_cloud.getDuration());
+                    Silian_cloud.setPotion(Silian_potion);
+                    CompoundTag Silian_nbt = Silian_stack.getTag();
+                    if (Silian_nbt != null && Silian_nbt.contains("CustomPotionColor", Tag.TAG_ANY_NUMERIC)) {
+                        Silian_cloud.setFixedColor(Silian_nbt.getInt("CustomPotionColor"));
                     }
-                    level().addFreshEntity(cloud);
+                    level().addFreshEntity(Silian_cloud);
                 } else {
-                    DeepslateConversionHelper.convertDeepslateAtSplash(level(), hitPos);
+                    DeepslateConversionHelper.convertDeepslateAtSplash(level(), Silian_hitPos);
                 }
             }
         }

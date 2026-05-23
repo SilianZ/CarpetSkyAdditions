@@ -20,8 +20,8 @@ public class SkyAdditionsLootItemEntityPropertyCondition implements LootItemCond
     final LootContext.EntityTarget entityTarget;
 
     SkyAdditionsLootItemEntityPropertyCondition(
-            SkyAdditionsEntityPredicate entityPredicate, LootContext.EntityTarget entityTarget) {
-        this.predicate = entityPredicate;
+            SkyAdditionsEntityPredicate Silian_entityPredicate, LootContext.EntityTarget entityTarget) {
+        this.predicate = Silian_entityPredicate;
         this.entityTarget = entityTarget;
     }
 
@@ -35,34 +35,34 @@ public class SkyAdditionsLootItemEntityPropertyCondition implements LootItemCond
         return ImmutableSet.of(LootContextParams.ORIGIN, entityTarget.getParam());
     }
 
-    public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getParamOrNull(entityTarget.getParam());
-        Vec3 origin = lootContext.getParamOrNull(LootContextParams.ORIGIN);
-        return predicate.matches(lootContext.getLevel(), origin, entity);
+    public boolean test(LootContext Silian_lootContext) {
+        Entity Silian_entity = Silian_lootContext.getParamOrNull(entityTarget.getParam());
+        Vec3 Silian_origin = Silian_lootContext.getParamOrNull(LootContextParams.ORIGIN);
+        return predicate.matches(Silian_lootContext.getLevel(), Silian_origin, Silian_entity);
     }
 
-    public static Builder hasProperties(LootContext.EntityTarget target, SkyAdditionsEntityPredicate predicate) {
-        return () -> new SkyAdditionsLootItemEntityPropertyCondition(predicate, target);
+    public static Builder hasProperties(LootContext.EntityTarget Silian_target, SkyAdditionsEntityPredicate predicate) {
+        return () -> new SkyAdditionsLootItemEntityPropertyCondition(predicate, Silian_target);
     }
 
     public static class Serializer
             implements net.minecraft.world.level.storage.loot.Serializer<SkyAdditionsLootItemEntityPropertyCondition> {
         public void serialize(
-                JsonObject jsonObject,
-                SkyAdditionsLootItemEntityPropertyCondition lootItemEntityPropertyCondition,
-                JsonSerializationContext jsonSerializationContext) {
-            jsonObject.add("predicate", lootItemEntityPropertyCondition.predicate.serializeToJson());
-            jsonObject.add("entity", jsonSerializationContext.serialize(lootItemEntityPropertyCondition.entityTarget));
+                JsonObject Silian_jsonObject,
+                SkyAdditionsLootItemEntityPropertyCondition Silian_lootItemEntityPropertyCondition,
+                JsonSerializationContext Silian_jsonSerializationContext) {
+            Silian_jsonObject.add("predicate", Silian_lootItemEntityPropertyCondition.predicate.serializeToJson());
+            Silian_jsonObject.add("entity", Silian_jsonSerializationContext.serialize(Silian_lootItemEntityPropertyCondition.entityTarget));
         }
 
         public SkyAdditionsLootItemEntityPropertyCondition deserialize(
-                JsonObject jsonObject, JsonDeserializationContext jsonDeserializationContext) {
-            SkyAdditionsEntityPredicate entityPredicate =
-                    SkyAdditionsEntityPredicate.fromJson(jsonObject.get("predicate"));
+                JsonObject Silian_jsonObject, JsonDeserializationContext Silian_jsonDeserializationContext) {
+            SkyAdditionsEntityPredicate Silian_entityPredicate =
+                    SkyAdditionsEntityPredicate.fromJson(Silian_jsonObject.get("predicate"));
             return new SkyAdditionsLootItemEntityPropertyCondition(
-                    entityPredicate,
+                    Silian_entityPredicate,
                     GsonHelper.getAsObject(
-                            jsonObject, "entity", jsonDeserializationContext, LootContext.EntityTarget.class));
+                            Silian_jsonObject, "entity", Silian_jsonDeserializationContext, LootContext.EntityTarget.class));
         }
     }
 }

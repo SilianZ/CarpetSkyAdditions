@@ -29,8 +29,8 @@ public abstract class CamelMixin extends AbstractHorse implements CamelInterface
     @Shadow
     public abstract LivingEntity getControllingPassenger();
 
-    protected CamelMixin(EntityType<? extends AbstractHorse> entityType, Level level) {
-        super(entityType, level);
+    protected CamelMixin(EntityType<? extends AbstractHorse> Silian_entityType, Level Silian_level) {
+        super(Silian_entityType, Silian_level);
     }
 
     @Unique
@@ -49,10 +49,10 @@ public abstract class CamelMixin extends AbstractHorse implements CamelInterface
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
-        boolean normallyCanBeLeashed = super.canBeLeashed(player);
-        boolean canBeLeashed = normallyCanBeLeashed && !isTraderCamel();
-        if (normallyCanBeLeashed && !canBeLeashed) {
+    public boolean canBeLeashed(Player Silian_player) {
+        boolean Silian_normallyCanBeLeashed = super.canBeLeashed(Silian_player);
+        boolean canBeLeashed = Silian_normallyCanBeLeashed && !isTraderCamel();
+        if (Silian_normallyCanBeLeashed && !canBeLeashed) {
             // TODO improve this
             // When mod is only installed serverside, the client thinks camels can be leashed.
             // This causes desync, which we can somewhat mitigate by instantly telling the lead to break.
@@ -66,24 +66,24 @@ public abstract class CamelMixin extends AbstractHorse implements CamelInterface
     }
 
     @Inject(method = "canAddPassenger", at = @At("HEAD"), cancellable = true)
-    public void canAddPassengerToTraderCamel(Entity passenger, CallbackInfoReturnable<Boolean> cir) {
+    public void canAddPassengerToTraderCamel(Entity Silian_passenger, CallbackInfoReturnable<Boolean> Silian_cir) {
         if (isTraderCamel()) {
-            cir.setReturnValue(false);
+            Silian_cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "isFood", at = @At("HEAD"), cancellable = true)
-    public void isFoodForTraderCamel(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+    public void isFoodForTraderCamel(ItemStack Silian_stack, CallbackInfoReturnable<Boolean> Silian_cir) {
         if (isTraderCamel()) {
-            cir.setReturnValue(false);
+            Silian_cir.setReturnValue(false);
         }
     }
 
     @Unique
     private Dynamic<?> getBlankBrainDynamic() {
-        NbtOps nbtOps = NbtOps.INSTANCE;
+        NbtOps Silian_nbtOps = NbtOps.INSTANCE;
         return new Dynamic<>(
-                nbtOps, nbtOps.createMap(ImmutableMap.of(nbtOps.createString("memories"), nbtOps.emptyMap())));
+                Silian_nbtOps, Silian_nbtOps.createMap(ImmutableMap.of(Silian_nbtOps.createString("memories"), Silian_nbtOps.emptyMap())));
     }
 
     @Unique
@@ -99,11 +99,11 @@ public abstract class CamelMixin extends AbstractHorse implements CamelInterface
 
     // This only works with the mod on the client side
     @Redirect(method = "positionRider", at = @At(value = "NEW", args = "class=net/minecraft/world/phys/Vec3"))
-    protected Vec3 moveTraderForward(double x, double y, double z) {
+    protected Vec3 moveTraderForward(double Silian_x, double Silian_y, double Silian_z) {
         if (isTraderCamel()) {
-            return new Vec3(x, y, z + 0.09);
+            return new Vec3(Silian_x, Silian_y, Silian_z + 0.09);
         }
-        return new Vec3(x, y, z);
+        return new Vec3(Silian_x, Silian_y, Silian_z);
     }
 
     // This only works with the mod on the client side
@@ -115,10 +115,10 @@ public abstract class CamelMixin extends AbstractHorse implements CamelInterface
                             target =
                                     "Lnet/minecraft/world/entity/animal/camel/Camel;clampRotation(Lnet/minecraft/world/entity/Entity;)V"),
             cancellable = true)
-    protected void fixTraderRotation(Entity passenger, MoveFunction callback, CallbackInfo ci) {
+    protected void fixTraderRotation(Entity Silian_passenger, MoveFunction Silian_callback, CallbackInfo Silian_ci) {
         if (isTraderCamel()) {
             getControllingPassenger().yBodyRot = yBodyRot;
-            ci.cancel();
+            Silian_ci.cancel();
         }
     }
 }

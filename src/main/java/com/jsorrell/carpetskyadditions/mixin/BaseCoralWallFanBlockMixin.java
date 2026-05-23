@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BaseCoralWallFanBlock.class)
 public class BaseCoralWallFanBlockMixin extends BaseCoralFanBlock {
-    public BaseCoralWallFanBlockMixin(BlockBehaviour.Properties settings) {
-        super(settings);
+    public BaseCoralWallFanBlockMixin(BlockBehaviour.Properties Silian_settings) {
+        super(Silian_settings);
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -28,15 +28,15 @@ public class BaseCoralWallFanBlockMixin extends BaseCoralFanBlock {
 
     @Inject(method = "updateShape", at = @At(value = "HEAD"))
     private void scheduleTickOnBlockUpdate(
-            BlockState state,
-            Direction direction,
-            BlockState neighborState,
-            LevelAccessor level,
-            BlockPos pos,
-            BlockPos neighborPos,
-            CallbackInfoReturnable<BlockState> cir) {
+            BlockState Silian_state,
+            Direction Silian_direction,
+            BlockState Silian_neighborState,
+            LevelAccessor Silian_level,
+            BlockPos Silian_pos,
+            BlockPos Silian_neighborPos,
+            CallbackInfoReturnable<BlockState> Silian_cir) {
         if (SkyAdditionsSettings.coralErosion && !isCoralWallFan()) {
-            level.scheduleTick(pos, this, DeadCoralToSandHelper.getSandDropDelay(level.getRandom()));
+            Silian_level.scheduleTick(Silian_pos, this, DeadCoralToSandHelper.getSandDropDelay(Silian_level.getRandom()));
         }
     }
 }

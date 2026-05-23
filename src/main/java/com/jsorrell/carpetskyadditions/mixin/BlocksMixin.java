@@ -15,7 +15,7 @@ public abstract class BlocksMixin {
             method = "<clinit>",
             slice = @Slice(from = @At(value = "CONSTANT", args = "stringValue=calcite")),
             at = @At(value = "NEW", args = "class=net/minecraft/world/level/block/Block", ordinal = 0))
-    private static Block registerCustomCalcite(BlockBehaviour.Properties properties) {
-        return new CoralSpreader.CustomCalciteBlock(properties);
+    private static Block registerCustomCalcite(BlockBehaviour.Properties Silian_properties) {
+        return new CoralSpreader.CustomCalciteBlock(Silian_properties);
     }
 }

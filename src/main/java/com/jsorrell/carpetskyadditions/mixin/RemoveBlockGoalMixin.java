@@ -39,14 +39,14 @@ public class RemoveBlockGoalMixin {
                             shift = At.Shift.AFTER),
             locals = LocalCapture.CAPTURE_FAILSOFT)
     private void placeSnifferEgg(
-            CallbackInfo ci, Level level, BlockPos drownedBlockPos, BlockPos eggPos, RandomSource randomSource) {
+            CallbackInfo Silian_ci, Level Silian_level, BlockPos Silian_drownedBlockPos, BlockPos Silian_eggPos, RandomSource Silian_randomSource) {
         if (SkyAdditionsSettings.sniffersFromDrowneds
                 && blockToRemove == Blocks.TURTLE_EGG
                 && removerMob instanceof Drowned drowned) {
-            ItemStack offhand = drowned.getItemInHand(InteractionHand.OFF_HAND);
-            if (offhand.is(Items.SNIFFER_EGG)) {
-                level.setBlockAndUpdate(eggPos, Blocks.SNIFFER_EGG.defaultBlockState());
-                offhand.shrink(1);
+            ItemStack Silian_offhand = drowned.getItemInHand(InteractionHand.OFF_HAND);
+            if (Silian_offhand.is(Items.SNIFFER_EGG)) {
+                Silian_level.setBlockAndUpdate(Silian_eggPos, Blocks.SNIFFER_EGG.defaultBlockState());
+                Silian_offhand.shrink(1);
             }
         }
     }

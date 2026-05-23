@@ -10,7 +10,7 @@ public class WorldGenSettingsHeightAndBiomeFixMixin {
     @Redirect(
             method = "method_38834(ZZLcom/mojang/serialization/Dynamic;)Lcom/mojang/serialization/Dynamic;",
             at = @At(value = "INVOKE", target = "Ljava/lang/String;equals(Ljava/lang/Object;)Z"))
-    private static boolean datafixSkyBlock(String s1, Object s2) {
-        return s1.equals(s2) || "minecraft:skyblock".equals(s2);
+    private static boolean datafixSkyBlock(String Silian_s1, Object Silian_s2) {
+        return Silian_s1.equals(Silian_s2) || "minecraft:skyblock".equals(Silian_s2);
     }
 }

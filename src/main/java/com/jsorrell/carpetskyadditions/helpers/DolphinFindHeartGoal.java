@@ -33,12 +33,12 @@ public class DolphinFindHeartGoal extends Goal {
 
     protected Optional<BlockPos> determineTreasureLocation() {
         // Set Y to -64 to make it swim as low as possible
-        BlockPos potentialTarget = new BlockPos(
+        BlockPos Silian_potentialTarget = new BlockPos(
                 dolphin.getBlockX() + dolphin.level().random.nextInt(16) - 8,
                 -64,
                 dolphin.getBlockZ() + dolphin.level().random.nextInt(16) - 8);
-        if (dolphin.level().getBiome(potentialTarget.atY(dolphin.getBlockY())).is(BiomeTags.IS_OCEAN)) {
-            return Optional.of(potentialTarget);
+        if (dolphin.level().getBiome(Silian_potentialTarget.atY(dolphin.getBlockY())).is(BiomeTags.IS_OCEAN)) {
+            return Optional.of(Silian_potentialTarget);
         }
 
         return Optional.empty();
@@ -56,74 +56,74 @@ public class DolphinFindHeartGoal extends Goal {
 
     @Override
     public void start() {
-        if (!(dolphin.level() instanceof ServerLevel level)) {
+        if (!(dolphin.level() instanceof ServerLevel Silian_level)) {
             return;
         }
-        Optional<BlockPos> treasurePosOpt = determineTreasureLocation();
-        if (treasurePosOpt.isEmpty()) {
+        Optional<BlockPos> Silian_treasurePosOpt = determineTreasureLocation();
+        if (Silian_treasurePosOpt.isEmpty()) {
             dolphin.setGotFish(false);
-            displayFailureParticles(level, dolphin);
+            displayFailureParticles(Silian_level, dolphin);
             return;
         }
-        BlockPos treasurePos = treasurePosOpt.get();
-        dolphin.setTreasurePos(treasurePos);
+        BlockPos Silian_treasurePos = Silian_treasurePosOpt.get();
+        dolphin.setTreasurePos(Silian_treasurePos);
 
-        dolphin.getNavigation().moveTo(treasurePos.getX(), treasurePos.getY(), treasurePos.getZ(), 0.7);
-        displaySuccessParticles(level, dolphin);
+        dolphin.getNavigation().moveTo(Silian_treasurePos.getX(), Silian_treasurePos.getY(), Silian_treasurePos.getZ(), 0.7);
+        displaySuccessParticles(Silian_level, dolphin);
     }
 
-    private static void displaySuccessParticles(ServerLevel level, Dolphin dolphin) {
-        level.broadcastEntityEvent(dolphin, EntityEvent.DOLPHIN_LOOKING_FOR_TREASURE);
+    private static void displaySuccessParticles(ServerLevel Silian_level, Dolphin dolphin) {
+        Silian_level.broadcastEntityEvent(dolphin, EntityEvent.DOLPHIN_LOOKING_FOR_TREASURE);
     }
 
-    private static void displayFailureParticles(ServerLevel level, Dolphin dolphin) {
-        level.sendParticles(
+    private static void displayFailureParticles(ServerLevel Silian_level, Dolphin dolphin) {
+        Silian_level.sendParticles(
                 ParticleTypes.WITCH,
                 dolphin.getRandomX(1),
                 dolphin.getRandomY() + 1.6,
                 dolphin.getRandomZ(1),
                 5,
-                level.random.nextGaussian() * 0.02,
-                level.random.nextGaussian() * 0.02,
-                level.random.nextGaussian() * 0.02,
+                Silian_level.random.nextGaussian() * 0.02,
+                Silian_level.random.nextGaussian() * 0.02,
+                Silian_level.random.nextGaussian() * 0.02,
                 0.2);
     }
 
     @Override
     public void tick() {
-        if (!(dolphin.level() instanceof ServerLevel level)) {
+        if (!(dolphin.level() instanceof ServerLevel Silian_level)) {
             return;
         }
         if (!diggingPhase && dolphin.getNavigation().isDone()) {
-            BlockPos heartPos = new BlockPos(
+            BlockPos Silian_heartPos = new BlockPos(
                     dolphin.getTreasurePos().getX(),
                     dolphin.getBlockY() - 1,
                     dolphin.getTreasurePos().getZ());
-            if (dolphin.position().closerThan(Vec3.atBottomCenterOf(heartPos).add(0, 1, 0), 8)
-                    && VALID_OCEAN_FLOORS.contains(level.getBlockState(heartPos).getBlock())) {
+            if (dolphin.position().closerThan(Vec3.atBottomCenterOf(Silian_heartPos).add(0, 1, 0), 8)
+                    && VALID_OCEAN_FLOORS.contains(Silian_level.getBlockState(Silian_heartPos).getBlock())) {
                 diggingPhase = true;
                 digCounter = 0;
             } else {
-                displayFailureParticles(level, dolphin);
+                displayFailureParticles(Silian_level, dolphin);
                 dolphin.setGotFish(false);
             }
         } else if (diggingPhase) {
             if (digCounter < NUM_DIGS) {
-                level.levelEvent(
+                Silian_level.levelEvent(
                         LevelEvent.PARTICLES_DESTROY_BLOCK,
                         dolphin.blockPosition(),
                         Block.getId(dolphin.level()
                                 .getBlockState(dolphin.blockPosition().below())));
                 digCounter++;
             } else {
-                if (level.random.nextFloat() < CHANCE_TO_FIND_HEART_OF_THE_SEA) {
-                    ItemStack heartOfTheSea = new ItemStack(Items.HEART_OF_THE_SEA);
-                    if (dolphin.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty() && dolphin.canHoldItem(heartOfTheSea)) {
-                        dolphin.setItemSlot(EquipmentSlot.MAINHAND, heartOfTheSea);
+                if (Silian_level.random.nextFloat() < CHANCE_TO_FIND_HEART_OF_THE_SEA) {
+                    ItemStack Silian_heartOfTheSea = new ItemStack(Items.HEART_OF_THE_SEA);
+                    if (dolphin.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty() && dolphin.canHoldItem(Silian_heartOfTheSea)) {
+                        dolphin.setItemSlot(EquipmentSlot.MAINHAND, Silian_heartOfTheSea);
                     }
-                    displaySuccessParticles(level, dolphin);
+                    displaySuccessParticles(Silian_level, dolphin);
                 } else {
-                    displayFailureParticles(level, dolphin);
+                    displayFailureParticles(Silian_level, dolphin);
                 }
                 dolphin.setGotFish(false);
                 diggingPhase = false;

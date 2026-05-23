@@ -22,28 +22,28 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 @Mixin(LavaFluid.class)
 public class LavaFluidMixin {
     @Inject(method = "randomTick", locals = LocalCapture.CAPTURE_FAILSOFT, at = @At(value = "HEAD"))
-    private void tryCreateGeode(Level level, BlockPos pos, FluidState state, RandomSource random, CallbackInfo ci) {
+    private void tryCreateGeode(Level Silian_level, BlockPos Silian_pos, FluidState Silian_state, RandomSource Silian_random, CallbackInfo Silian_ci) {
         if (SkyAdditionsSettings.renewableBuddingAmethysts) {
-            if (random.nextInt(GeodeGenerator.CONVERSION_RATE) == 0) {
-                if (GeodeGenerator.checkGeodeFormation(level, pos)) {
-                    level.setBlockAndUpdate(pos, Blocks.BUDDING_AMETHYST.defaultBlockState());
-                    level.playSound(
+            if (Silian_random.nextInt(GeodeGenerator.CONVERSION_RATE) == 0) {
+                if (GeodeGenerator.checkGeodeFormation(Silian_level, Silian_pos)) {
+                    Silian_level.setBlockAndUpdate(Silian_pos, Blocks.BUDDING_AMETHYST.defaultBlockState());
+                    Silian_level.playSound(
                             null,
-                            pos,
+                            Silian_pos,
                             SoundEvents.LAVA_EXTINGUISH,
                             SoundSource.BLOCKS,
                             0.5f,
-                            2.6f + (random.nextFloat() - random.nextFloat()) * 0.8f);
-                    level.playSound(
+                            2.6f + (Silian_random.nextFloat() - Silian_random.nextFloat()) * 0.8f);
+                    Silian_level.playSound(
                             null,
-                            pos,
+                            Silian_pos,
                             SoundEvents.AMETHYST_BLOCK_PLACE,
                             SoundSource.BLOCKS,
                             1.0f,
-                            0.5f + level.random.nextFloat() * 1.2f);
+                            0.5f + Silian_level.random.nextFloat() * 1.2f);
 
-                    AABB criteriaTriggerBox = new AABB(pos).inflate(50, 20, 50);
-                    level.getEntitiesOfClass(ServerPlayer.class, criteriaTriggerBox)
+                    AABB Silian_criteriaTriggerBox = new AABB(Silian_pos).inflate(50, 20, 50);
+                    Silian_level.getEntitiesOfClass(ServerPlayer.class, Silian_criteriaTriggerBox)
                             .forEach(SkyAdditionsCriteriaTriggers.GENERATE_GEODE::trigger);
                 }
             }
